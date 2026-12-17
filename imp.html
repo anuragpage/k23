@@ -1,14 +1,13 @@
 <!--
-Prompt: Write this in html file. should look visually good. all numbers can be called and whatsapp message thru their links.
-7986996735 son, 9781421868 bro, 9417062970 shiv, 6283266268 my, 9872551674 dad, 9810255285 jp
-Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
+Prompt: Add this also: J P Sharma, Flat no:263, Naval Technical Officers’ Aprtment , Sector: 22, Dwarka, New Delhi -11 00 77. also use appropriate emoji wherever possible
+Indian Date & Time: Thursday, December 17, 2026 at 8:59 PM IST
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Contacts Directory</title>
+  <title>📞 Quick Contacts & Address Directory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,6 +23,10 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       --call-hover: #1d4ed8;
       --wa-bg: #16a34a;
       --wa-hover: #15803d;
+      --map-bg: #0891b2;
+      --map-hover: #0e7490;
+      --copy-bg: #475569;
+      --copy-hover: #334155;
     }
 
     * {
@@ -71,7 +74,7 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       gap: 1rem;
     }
 
-    .contact-card {
+    .contact-card, .address-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
@@ -81,10 +84,14 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .contact-card:hover {
+    .contact-card:hover, .address-card:hover {
       transform: translateY(-3px);
       border-color: rgba(255, 255, 255, 0.25);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .address-card {
+      margin-top: 1.25rem;
     }
 
     .card-top {
@@ -102,7 +109,7 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
       color: #ffffff;
       flex-shrink: 0;
     }
@@ -113,6 +120,7 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
     .av-4 { background: linear-gradient(135deg, #f59e0b, #b45309); }
     .av-5 { background: linear-gradient(135deg, #ec4899, #be185d); }
     .av-6 { background: linear-gradient(135deg, #10b981, #047857); }
+    .av-addr { background: linear-gradient(135deg, #0891b2, #1e40af); }
 
     .info h2 {
       font-size: 1.15rem;
@@ -126,6 +134,17 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
+    }
+
+    .address-text {
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .actions {
@@ -145,6 +164,9 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       font-weight: 600;
       padding: 0.65rem 0.9rem;
       border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
@@ -152,174 +174,174 @@ Indian Date & Time: Thursday, December 17, 2026 at 6:49 PM IST
       transform: scale(0.97);
     }
 
-    .btn-call {
-      background-color: var(--call-bg);
-    }
+    .btn-call { background-color: var(--call-bg); }
+    .btn-call:hover { background-color: var(--call-hover); }
 
-    .btn-call:hover {
-      background-color: var(--call-hover);
-    }
+    .btn-wa { background-color: var(--wa-bg); }
+    .btn-wa:hover { background-color: var(--wa-hover); }
 
-    .btn-wa {
-      background-color: var(--wa-bg);
-    }
+    .btn-map { background-color: var(--map-bg); }
+    .btn-map:hover { background-color: var(--map-hover); }
 
-    .btn-wa:hover {
-      background-color: var(--wa-hover);
-    }
-
-    .btn svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-    }
+    .btn-copy { background-color: var(--copy-bg); }
+    .btn-copy:hover { background-color: var(--copy-hover); }
 
     footer {
       text-align: center;
       margin-top: 2rem;
       color: var(--text-secondary);
-      font-size: 0.8rem;
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Quick Contacts</h1>
-      <p>Tap Call or WhatsApp to connect instantly</p>
+      <h1>📒 Quick Contacts Directory</h1>
+      <p>⚡ Tap 📞 Call, 💬 WhatsApp, or 📍 Maps to connect instantly</p>
     </header>
 
-    <main class="contacts-grid">
-      <!-- Son -->
-      <article class="contact-card">
-        <div class="card-top">
-          <div class="avatar av-1">S</div>
-          <div class="info">
-            <h2>Son</h2>
-            <div class="phone">+91 79869 96735</div>
+    <main>
+      <section class="contacts-grid">
+        <!-- Son -->
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar av-1">👦</div>
+            <div class="info">
+              <h2>Son</h2>
+              <div class="phone">📱 +91 79869 96735</div>
+            </div>
           </div>
-        </div>
-        <div class="actions">
-          <a class="btn btn-call" href="tel:+917986996735">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            Call
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/917986996735" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:+917986996735">📞 Call</a>
+            <a class="btn btn-wa" href="https://wa.me/917986996735" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          </div>
+        </article>
 
-      <!-- Bro -->
-      <article class="contact-card">
-        <div class="card-top">
-          <div class="avatar av-2">B</div>
-          <div class="info">
-            <h2>Bro</h2>
-            <div class="phone">+91 97814 21868</div>
+        <!-- Bro -->
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar av-2">🧑‍🤝‍🧑</div>
+            <div class="info">
+              <h2>Bro</h2>
+              <div class="phone">📱 +91 97814 21868</div>
+            </div>
           </div>
-        </div>
-        <div class="actions">
-          <a class="btn btn-call" href="tel:+919781421868">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            Call
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/919781421868" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:+919781421868">📞 Call</a>
+            <a class="btn btn-wa" href="https://wa.me/919781421868" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          </div>
+        </article>
 
-      <!-- Shiv -->
-      <article class="contact-card">
-        <div class="card-top">
-          <div class="avatar av-3">Sh</div>
-          <div class="info">
-            <h2>Shiv</h2>
-            <div class="phone">+91 94170 62970</div>
+        <!-- Shiv -->
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar av-3">🤝</div>
+            <div class="info">
+              <h2>Shiv</h2>
+              <div class="phone">📱 +91 94170 62970</div>
+            </div>
           </div>
-        </div>
-        <div class="actions">
-          <a class="btn btn-call" href="tel:+919417062970">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            Call
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/919417062970" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:+919417062970">📞 Call</a>
+            <a class="btn btn-wa" href="https://wa.me/919417062970" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          </div>
+        </article>
 
-      <!-- My -->
-      <article class="contact-card">
-        <div class="card-top">
-          <div class="avatar av-4">M</div>
-          <div class="info">
-            <h2>My</h2>
-            <div class="phone">+91 62832 66268</div>
+        <!-- My -->
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar av-4">⭐</div>
+            <div class="info">
+              <h2>My</h2>
+              <div class="phone">📱 +91 62832 66268</div>
+            </div>
           </div>
-        </div>
-        <div class="actions">
-          <a class="btn btn-call" href="tel:+916283266268">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            Call
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/916283266268" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:+916283266268">📞 Call</a>
+            <a class="btn btn-wa" href="https://wa.me/916283266268" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          </div>
+        </article>
 
-      <!-- Dad -->
-      <article class="contact-card">
-        <div class="card-top">
-          <div class="avatar av-5">D</div>
-          <div class="info">
-            <h2>Dad</h2>
-            <div class="phone">+91 98725 51674</div>
+        <!-- Dad -->
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar av-5">👨</div>
+            <div class="info">
+              <h2>Dad</h2>
+              <div class="phone">📱 +91 98725 51674</div>
+            </div>
           </div>
-        </div>
-        <div class="actions">
-          <a class="btn btn-call" href="tel:+919872551674">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            Call
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/919872551674" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-      </article>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:+919872551674">📞 Call</a>
+            <a class="btn btn-wa" href="https://wa.me/919872551674" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          </div>
+        </article>
 
-      <!-- JP -->
-      <article class="contact-card">
+        <!-- JP -->
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="avatar av-6">👤</div>
+            <div class="info">
+              <h2>JP</h2>
+              <div class="phone">📱 +91 98102 55285</div>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:+919810255285">📞 Call</a>
+            <a class="btn btn-wa" href="https://wa.me/919810255285" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Address Card -->
+      <section class="address-card">
         <div class="card-top">
-          <div class="avatar av-6">JP</div>
+          <div class="avatar av-addr">🏠</div>
           <div class="info">
-            <h2>JP</h2>
-            <div class="phone">+91 98102 55285</div>
+            <h2>📍 Saved Address — J P Sharma</h2>
+            <div class="phone">📮 New Delhi - 110077</div>
           </div>
         </div>
-        <div class="actions">
-          <a class="btn btn-call" href="tel:+919810255285">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-            Call
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/919810255285" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09.99-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
-            WhatsApp
-          </a>
+        <div class="address-text" id="jp-address">
+          👤 <strong>J P Sharma</strong>,<br />
+          🚪 Flat no: 263,<br />
+          ⚓ Naval Technical Officers’ Apartment,<br />
+          🏢 Sector: 22, Dwarka,<br />
+          🏙️ New Delhi - 11 00 77
         </div>
-      </article>
+        <div class="actions">
+          <a
+            class="btn btn-map"
+            href="https://www.google.com/maps/search/?api=1&query=Naval+Technical+Officers+Apartment+Sector+22+Dwarka+New+Delhi+110077"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🗺️ Open in Maps
+          </a>
+          <button class="btn btn-copy" type="button" onclick="copyAddress(this)">
+            📋 Copy Address
+          </button>
+        </div>
+      </section>
     </main>
 
     <footer>
-      Saved on 17 Dec 2026 &bull; Click any button to dial or open WhatsApp
+      🗓️ Updated on 17 Dec 2026 &bull; 🚀 Tap any button to Call, Message, or Navigate
     </footer>
   </div>
+
+  <script>
+    function copyAddress(btn) {
+      const address = "J P Sharma,\nFlat no: 263,\nNaval Technical Officers’ Apartment,\nSector: 22, Dwarka,\nNew Delhi - 110077";
+      navigator.clipboard.writeText(address).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = "✅ Copied!";
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
