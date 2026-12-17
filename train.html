@@ -1,0 +1,657 @@
+<!--
+Prompt: Add these links and Details also in this html
+CHD to ND screenshot public link: https://drive.google.com/file/d/13TYtjfTRm3xM8MfBIpKSo7YfhUZ6rpDd/view?usp=sharing (chd to nd)
+DL to CHD screenshot public link: https://drive.google.com/file/d/1OjvaY96YcpzTXauO10cQuPH2HaQO5PB2/view?usp=sharing (delhi to chd)
+text file public link: https://docs.google.com/document/d/193hxJtqVtNEzdpYm2HSea726YRWHgdtQ/edit?usp=sharing&ouid=104511513165770483117&rtpof=true&sd=true (train md)
+files on simrancell@g
+Indian Date & Time: 17 December 2026, 04:53 PM IST
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Journey Summary — Anurag &amp; Soham Sharma (Dec 2026)</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --text: #2c2c2c;
+      --muted: #6c6c6c;
+      --accent: #3d5a52;
+      --accent-hover: #2e453e;
+      --accent-soft: #eef3f1;
+      --border: #e5e2dc;
+      --badge-bg: #e7f5ec;
+      --badge-text: #1e6b3a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .trip-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pnr {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .station {
+      flex: 1;
+    }
+
+    .station.right {
+      text-align: right;
+    }
+
+    .station-code {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .station-name {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .station-time {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .route-arrow {
+      font-size: 1.25rem;
+      color: var(--accent);
+      padding: 0 8px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+    }
+
+    .passenger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .passenger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .passenger-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .passenger-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .fare-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .fare-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent);
+      padding-top: 8px;
+    }
+
+    .ticket-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: #e1eae7;
+    }
+
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .resource-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #faf9f7;
+    }
+
+    .resource-meta {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .resource-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .resource-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .account-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #faf9f7;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .gst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+
+    .notes ul {
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .notes li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+      .route {
+        flex-direction: column;
+        text-align: center;
+      }
+      .station.right {
+        text-align: center;
+      }
+      .route-arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚆 Delhi Round-Trip Ticket Summary</h1>
+      <p>Anurag Sharma &amp; Soham Sharma · 19–20 December 2026</p>
+      <span class="account-pill">📁 Files stored on simrancell@g</span>
+    </header>
+
+    <section class="summary-strip">
+      <div class="stat-box">
+        <div class="stat-label">Total Distance</div>
+        <div class="stat-value">531 km</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Combined Ticket Fare</div>
+        <div class="stat-value">₹850.00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Grand Total Paid</div>
+        <div class="stat-value">₹873.60</div>
+      </div>
+    </section>
+
+    <!-- TICKET 1 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="trip-tag">Outbound · 19 Dec 2026</span>
+        <span class="pnr">PNR: 2963709598</span>
+      </div>
+
+      <div class="route">
+        <div class="station">
+          <div class="station-code">CDG</div>
+          <div class="station-name">Chandigarh</div>
+          <div class="station-time">Dep: 02:17 · 19-Dec-2026</div>
+        </div>
+        <div class="route-arrow">➝</div>
+        <div class="station right">
+          <div class="station-code">NDLS</div>
+          <div class="station-name">New Delhi</div>
+          <div class="station-time">Arr: 05:55 · 19-Dec-2026</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Train</div>
+          <div class="meta-value">12450 / GOA SMPRK KRANT</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Class &amp; Quota</div>
+          <div class="meta-value">Sleeper (SL) · General (GN)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Distance</div>
+          <div class="meta-value">266 km</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Booked On</div>
+          <div class="meta-value">17-Dec-2026 14:30:18 HRS</div>
+        </div>
+      </div>
+
+      <div class="section-title">Passengers</div>
+      <div class="passenger-list">
+        <div class="passenger">
+          <div>
+            <div class="passenger-name">1. Anurag Sharma</div>
+            <div class="passenger-info">Age: 49 · Gender: M</div>
+          </div>
+          <span class="status-badge">CNF / S2 / 21 / MIDDLE</span>
+        </div>
+        <div class="passenger">
+          <div>
+            <div class="passenger-name">2. Soham Sharma</div>
+            <div class="passenger-info">Age: 17 · Gender: M</div>
+          </div>
+          <span class="status-badge">CNF / S2 / 22 / UPPER</span>
+        </div>
+      </div>
+
+      <div class="section-title">Payment Breakdown</div>
+      <div>
+        <div class="fare-row"><span>Ticket Fare</span><span>₹460.00</span></div>
+        <div class="fare-row"><span>IRCTC Convenience Fee (Incl. of GST)</span><span>₹11.80</span></div>
+        <div class="fare-row"><span>Total Fare (All Inclusive)</span><span>₹471.80</span></div>
+      </div>
+
+      <div class="ticket-actions">
+        <a class="btn-link" href="https://drive.google.com/file/d/13TYtjfTRm3xM8MfBIpKSo7YfhUZ6rpDd/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          🖼️ View CHD to ND Screenshot
+        </a>
+      </div>
+
+      <details>
+        <summary>Transaction &amp; GST Details</summary>
+        <div class="gst-grid">
+          <div><strong>Transaction ID:</strong> 100007053172500</div>
+          <div><strong>Invoice No.:</strong> PS26296370959811</div>
+          <div><strong>SAC Code:</strong> 996421</div>
+          <div><strong>Supplier GSTIN:</strong> 07AAAGM0289C1ZL</div>
+          <div><strong>Taxable Value:</strong> 454</div>
+          <div><strong>CGST (2.5%):</strong> 0.0</div>
+          <div><strong>IGST (5.0%):</strong> 0.0</div>
+          <div><strong>Total Tax:</strong> 0.0</div>
+          <div><strong>Place of Supply:</strong> NA</div>
+          <div><strong>Supplier State:</strong> Delhi / DL</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- TICKET 2 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="trip-tag">Return · 20 Dec 2026</span>
+        <span class="pnr">PNR: 1010004979</span>
+      </div>
+
+      <div class="route">
+        <div class="station">
+          <div class="station-code">DLI</div>
+          <div class="station-name">Delhi Jn.</div>
+          <div class="station-time">Dep: 04:15 · 20-Dec-2026</div>
+        </div>
+        <div class="route-arrow">➝</div>
+        <div class="station right">
+          <div class="station-code">CDG</div>
+          <div class="station-name">Chandigarh</div>
+          <div class="station-time">Arr: 09:15 · 20-Dec-2026</div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Train</div>
+          <div class="meta-value">14217 / UNCHAHAR EXP</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Class &amp; Quota</div>
+          <div class="meta-value">Sleeper (SL) · General (GN)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Distance</div>
+          <div class="meta-value">265 km</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Booked On</div>
+          <div class="meta-value">17-Dec-2026 15:39:41 HRS</div>
+        </div>
+      </div>
+
+      <div class="section-title">Passengers</div>
+      <div class="passenger-list">
+        <div class="passenger">
+          <div>
+            <div class="passenger-name">1. Anurag Sharma</div>
+            <div class="passenger-info">Age: 49 · Gender: M</div>
+          </div>
+          <span class="status-badge">CNF / S4 / 77 / MIDDLE</span>
+        </div>
+        <div class="passenger">
+          <div>
+            <div class="passenger-name">2. Soham Sharma</div>
+            <div class="passenger-info">Age: 17 · Gender: M</div>
+          </div>
+          <span class="status-badge">CNF / S4 / 75 / UPPER</span>
+        </div>
+      </div>
+
+      <div class="section-title">Payment Breakdown</div>
+      <div>
+        <div class="fare-row"><span>Ticket Fare</span><span>₹390.00</span></div>
+        <div class="fare-row"><span>IRCTC Convenience Fee (Incl. of GST)</span><span>₹11.80</span></div>
+        <div class="fare-row"><span>Total Fare (All Inclusive)</span><span>₹401.80</span></div>
+      </div>
+
+      <div class="ticket-actions">
+        <a class="btn-link" href="https://drive.google.com/file/d/1OjvaY96YcpzTXauO10cQuPH2HaQO5PB2/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          🖼️ View DL to CHD Screenshot
+        </a>
+      </div>
+
+      <details>
+        <summary>Transaction &amp; GST Details</summary>
+        <div class="gst-grid">
+          <div><strong>Transaction ID:</strong> 100007053279488</div>
+          <div><strong>Invoice No.:</strong> PS26101000497911</div>
+          <div><strong>SAC Code:</strong> 996421</div>
+          <div><strong>Supplier GSTIN:</strong> 07AAAGM0289C1ZL</div>
+          <div><strong>Taxable Value:</strong> 390</div>
+          <div><strong>CGST (2.5%):</strong> 0.0</div>
+          <div><strong>IGST (5.0%):</strong> 0.0</div>
+          <div><strong>Total Tax:</strong> 0.0</div>
+          <div><strong>Place of Supply:</strong> Delhi (7)</div>
+          <div><strong>Supplier State:</strong> Delhi / DL</div>
+        </div>
+      </details>
+    </article>
+
+    <!-- PUBLIC LINKS & FILES -->
+    <section class="card">
+      <div class="section-title" style="margin-top: 0;">🔗 Public Backup Links &amp; Files (simrancell@g)</div>
+      <div class="resource-list">
+        <div class="resource-item">
+          <div class="resource-meta">
+            <div class="resource-title">CHD to ND Screenshot (chd to nd)</div>
+            <div class="resource-sub">https://drive.google.com/file/d/13TYtjfTRm3xM8MfBIpKSo7YfhUZ6rpDd/view?usp=sharing</div>
+          </div>
+          <a class="btn-outline" href="https://drive.google.com/file/d/13TYtjfTRm3xM8MfBIpKSo7YfhUZ6rpDd/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        </div>
+
+        <div class="resource-item">
+          <div class="resource-meta">
+            <div class="resource-title">DL to CHD Screenshot (delhi to chd)</div>
+            <div class="resource-sub">https://drive.google.com/file/d/1OjvaY96YcpzTXauO10cQuPH2HaQO5PB2/view?usp=sharing</div>
+          </div>
+          <a class="btn-outline" href="https://drive.google.com/file/d/1OjvaY96YcpzTXauO10cQuPH2HaQO5PB2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        </div>
+
+        <div class="resource-item">
+          <div class="resource-meta">
+            <div class="resource-title">Text File Backup (train md)</div>
+            <div class="resource-sub">https://docs.google.com/document/d/193hxJtqVtNEzdpYm2HSea726YRWHgdtQ/edit?usp=sharing&amp;ouid=104511513165770483117&amp;rtpof=true&amp;sd=true</div>
+          </div>
+          <a class="btn-outline" href="https://docs.google.com/document/d/193hxJtqVtNEzdpYm2HSea726YRWHgdtQ/edit?usp=sharing&amp;ouid=104511513165770483117&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORTANT NOTES -->
+    <section class="card notes">
+      <div class="section-title" style="margin-top: 0;">Important Reminders &amp; Helpline</div>
+      <ul>
+        <li>Carry a prescribed <strong>original ID proof</strong> (Aadhaar / m-Aadhaar / DigiLocker Aadhaar, Voter ID, Passport, PAN, Driving License, or Govt. Photo ID) along with your SMS/VRM/ERS.</li>
+        <li>Departure and arrival timings are liable to change. Confirm live status via Railway Station Enquiry, dial <strong>139</strong>, or SMS <code>RAIL</code> to <strong>139</strong>.</li>
+        <li>Official IRCTC e-ticketing customer care helpline: <strong>14646</strong> (beware of fraudulent numbers).</li>
+        <li>PG charges apply additionally as applicable. IRCTC Convenience Fee is charged per e-ticket regardless of passenger count.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Electronic Reservation Slip (ERS) Summary · Prepared for Master on 17 December 2026
+    </footer>
+  </div>
+</body>
+</html>
