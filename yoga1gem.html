@@ -1,0 +1,793 @@
+```html
+<!--
+Prompt: Create beautiful wow single page website for Yoga Anurag with a code-generated yoga/meditation animation and content/links from https://yogaanurag.blogspot.com
+Date & Time: Saturday, December 26, 2026 at 11:48 AM IST
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yoga Anurag Classes | Mindful Yoga, Pranayama & Meditation</title>
+  <meta name="description" content="Stay Fit & Calm with Refreshing Yoga & Meditation. Online, offline, home, and corporate yoga sessions led by Govt. Certified Yoga Instructor Anurag Sharma since 2011." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0D10',
+            slateDeep: '#101618',
+            sandalwood: '#D4A359',
+            sandalwoodLight: '#E5BE7E',
+            lotusCream: '#F5F0E6',
+            sage: '#6D9B84',
+            sageLight: '#8CB6A1',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, #141c1f 0%, #0a0d10 48%, #080b0d 100%);
+      color: #f5f0e6;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphic Card Styling */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 29, 32, 0.72), rgba(10, 13, 16, 0.85));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 163, 89, 0.18);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(245, 240, 230, 0.05);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(212, 163, 89, 0.42);
+      box-shadow: 0 24px 60px -20px rgba(212, 163, 89, 0.12), inset 0 1px 0 rgba(212, 163, 89, 0.14);
+      transform: translateY(-4px);
+    }
+
+    /* Soft Golden Ambient Glow */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0d10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 163, 89, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 163, 89, 0.55);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sandalwood/30 selection:text-lotusCream">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-orb w-96 h-96 bg-sandalwood top-[-80px] left-[-100px]"></div>
+  <div class="ambient-orb w-[28rem] h-[28rem] bg-sage top-[20%] right-[-140px]"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-50 border-b border-sandalwood/15 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark + Subtle Lotus SVG -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-full border border-sandalwood/40 bg-slateDeep/90 flex items-center justify-center shadow-[0_0_20px_rgba(212,163,89,0.2)] group-hover:border-sandalwood transition">
+          <svg class="w-6 h-6 text-sandalwood" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 10C26 22 24 32 32 42C40 32 38 22 32 10Z" />
+            <path d="M32 42C20 38 14 28 16 18C24 22 29 31 32 42Z" />
+            <path d="M32 42C44 38 50 28 48 18C40 22 35 31 32 42Z" />
+            <path d="M32 42C16 44 8 38 8 30C18 29 26 35 32 42Z" />
+            <path d="M32 42C48 44 56 38 56 30C46 29 38 35 32 42Z" />
+            <path d="M16 50C24 46 40 46 48 50" />
+          </svg>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-serif text-2xl font-semibold tracking-wide text-lotusCream">Yoga Anurag</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sandalwood/90">Classes • Since 2011</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-lotusCream/80">
+        <a href="#classes" class="hover:text-sandalwood transition">Classes</a>
+        <a href="#practices" class="hover:text-sandalwood transition">Pranayama</a>
+        <a href="#venues" class="hover:text-sandalwood transition">Venues</a>
+        <a href="#about" class="hover:text-sandalwood transition">About</a>
+        <a href="#contact" class="hover:text-sandalwood transition">Contact</a>
+      </nav>
+
+      <!-- WhatsApp CTA -->
+      <a href="https://wa.me/916283266268?text=Namaste%20Anurag%20ji%2C%20I%20would%20like%20to%20enquire%20about%20Yoga%20Anurag%20Classes."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 rounded-full bg-sandalwood/15 hover:bg-sandalwood/25 border border-sandalwood/50 px-4 py-2.5 text-xs sm:text-sm font-medium text-sandalwoodLight shadow-[0_0_24px_rgba(212,163,89,0.18)] transition whitespace-nowrap">
+        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/>
+        </svg>
+        <span class="hidden sm:inline">+91 62832 66268</span>
+        <span class="sm:hidden">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="home" class="relative z-10">
+
+    <!-- Hero Section with Coded Sacred Lotus Mandala & Guided Pranayama Breathing Visualizer -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Hero Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left reveal visible">
+          <!-- Sanskrit Quote Badge -->
+          <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-full border border-sandalwood/35 bg-slateDeep/70 px-5 py-2 backdrop-blur-md">
+            <span class="font-serif text-lg sm:text-xl text-sandalwoodLight tracking-wide">योग: चित्त वृत्ति निरोध:॥</span>
+            <span class="hidden sm:inline w-1 h-1 rounded-full bg-sandalwood/60"></span>
+            <span class="text-xs text-lotusCream/75 italic">“Yoga is the settling of the restless mind”</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-lotusCream leading-[1.08]">
+            Stay Fit &amp; Calm with <span class="text-transparent bg-clip-text bg-gradient-to-r from-sandalwoodLight via-sandalwood to-sageLight">Refreshing Yoga</span> &amp; Meditation
+          </h1>
+
+          <p class="text-base sm:text-lg text-lotusCream/75 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Guiding online, offline, home, and corporate sessions since 2011 across <strong class="text-lotusCream font-medium">Kharar, Mohali, Chandigarh</strong> &amp; worldwide.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://wa.me/916283266268?text=Namaste%20Anurag%20ji%2C%20I%20would%20like%20to%20join%20Yoga%20Anurag%20Classes."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-sandalwood to-sandalwoodLight px-7 py-3.5 text-sm font-semibold text-obsidian shadow-[0_12px_32px_rgba(212,163,89,0.28)] hover:brightness-110 transition">
+              WhatsApp Now
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#classes"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-lotusCream/25 bg-white/5 hover:bg-white/10 px-7 py-3.5 text-sm font-medium text-lotusCream transition">
+              Explore Classes
+            </a>
+          </div>
+
+          <!-- Quick Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sandalwood/15 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-sandalwoodLight">2001</div>
+              <div class="text-xs text-lotusCream/65">Practicing Since</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-sageLight">2011</div>
+              <div class="text-xs text-lotusCream/65">Teaching Since</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-lotusCream">40–45m</div>
+              <div class="text-xs text-lotusCream/65">5 Days a Week</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Coded Sacred Lotus Mandala & Pranayama Visualizer -->
+        <div class="lg:col-span-6 flex flex-col items-center reveal visible">
+          <div class="glass-card rounded-3xl p-4 sm:p-6 w-full max-w-[520px] flex flex-col items-center relative overflow-hidden">
+            <div class="w-full flex items-center justify-between mb-2 px-1">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-sandalwood/90 font-medium">Guided Pranayama Visualizer</span>
+              <span id="phaseBadge" class="inline-flex items-center gap-1.5 rounded-full bg-sage/20 border border-sage/40 px-3 py-1 text-xs text-sageLight font-medium">
+                <span class="w-2 h-2 rounded-full bg-sageLight animate-pulse"></span>
+                <span id="phaseText">Inhale deeply...</span>
+              </span>
+            </div>
+
+            <!-- Interactive Canvas Animation -->
+            <div class="relative w-full aspect-square max-w-[400px] mx-auto flex items-center justify-center">
+              <canvas id="lotusCanvas" class="w-full h-full block"></canvas>
+              <!-- Centered Timer Cue -->
+              <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-obsidian/75 border border-sandalwood/25 px-4 py-1 text-xs tracking-wider text-lotusCream/90 backdrop-blur-sm">
+                <span id="phaseCue">Inhale</span> • <span id="phaseCountdown">4.0s</span>
+              </div>
+            </div>
+
+            <!-- Rhythm Toggle Controls -->
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2 w-full">
+              <button type="button" data-mode="relax"
+                      class="rhythm-btn px-4 py-2 rounded-full text-xs font-medium transition border border-sandalwood bg-sandalwood/20 text-sandalwoodLight">
+                Relax (4-4-6)
+              </button>
+              <button type="button" data-mode="box"
+                      class="rhythm-btn px-4 py-2 rounded-full text-xs font-medium transition border border-lotusCream/20 bg-white/5 text-lotusCream/75 hover:border-sandalwood/50">
+                Box Breathing (4-4-4-4)
+              </button>
+              <button type="button" data-mode="pause"
+                      class="rhythm-btn px-4 py-2 rounded-full text-xs font-medium transition border border-lotusCream/20 bg-white/5 text-lotusCream/75 hover:border-sandalwood/50">
+                Pause
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Class Offerings Section -->
+    <section id="classes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs uppercase tracking-[0.24em] text-sandalwood font-medium">Flexible Morning &amp; Evening Batches</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-lotusCream mt-2">Class Offerings</h2>
+        <p class="text-lotusCream/70 mt-3 text-sm sm:text-base">
+          40–45 minute revitalizing sessions, 5 days a week — designed for beginners, seniors, working professionals, and families.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1: Online Sessions -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sandalwood/15 border border-sandalwood/30 flex items-center justify-center text-sandalwoodLight mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8m-4-4v4" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-lotusCream mb-2">Online Sessions</h3>
+            <p class="text-sm text-lotusCream/70 leading-relaxed">
+              Join from anywhere in the world with just your phone. Live guided posture correction, breathwork, and mindful relaxation.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-lotusCream/10 text-xs text-sageLight font-medium">
+            Worldwide • Live Interactive
+          </div>
+        </div>
+
+        <!-- Card 2: Group Society Sessions -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sage/15 border border-sage/35 flex items-center justify-center text-sageLight mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-lotusCream mb-2">Group Society Sessions</h3>
+            <p class="text-sm text-lotusCream/70 leading-relaxed">
+              Regular batches across residential societies in Kharar &amp; nearby. You can also form your own friendly society group.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-lotusCream/10 text-xs text-sandalwoodLight font-medium">
+            Kharar • Mohali • Tricity
+          </div>
+        </div>
+
+        <!-- Card 3: Personal Home Sessions -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sandalwood/15 border border-sandalwood/30 flex items-center justify-center text-sandalwoodLight mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-lotusCream mb-2">Personal Home Sessions</h3>
+            <p class="text-sm text-lotusCream/70 leading-relaxed">
+              Dedicated 1-on-1 attention at the comfort of your residence, thoughtfully tailored to your health, flexibility, and wellness goals.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-lotusCream/10 text-xs text-sageLight font-medium">
+            1-on-1 • Customized Pace
+          </div>
+        </div>
+
+        <!-- Card 4: Corporate & Institutional -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sage/15 border border-sage/35 flex items-center justify-center text-sageLight mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-lotusCream mb-2">Corporate &amp; Institutional</h3>
+            <p class="text-sm text-lotusCream/70 leading-relaxed">
+              Stress management workshops for companies, schools, colleges, and de-addiction centers focused on lasting mental clarity.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-lotusCream/10 text-xs text-sandalwoodLight font-medium">
+            Workshops • Retreats • MNCs
+          </div>
+        </div>
+      </div>
+
+      <!-- Fee Note Banner -->
+      <div class="mt-8 glass-card rounded-2xl px-6 py-4 text-center text-sm text-lotusCream/80 reveal">
+        <span class="text-sandalwoodLight font-medium">Note on Fees:</span> Monthly fees are reasonable and depend on distance, preferred time slot, and group size. Reach out on WhatsApp for the latest batch schedule.
+      </div>
+    </section>
+
+    <!-- Holistic Practices Taught -->
+    <section id="practices" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs uppercase tracking-[0.24em] text-sageLight font-medium">Authentic Traditional Roots</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-lotusCream mt-2">Holistic Practices Taught</h2>
+          <p class="text-lotusCream/75 mt-4 leading-relaxed">
+            Every session harmonizes body, breath, and awareness — helping you cultivate strength, emotional balance, and deep restorative calm.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="glass-card rounded-2xl p-5 reveal">
+            <h3 class="font-serif text-xl font-semibold text-sandalwoodLight mb-1.5">Asanas &amp; Posture Alignment</h3>
+            <p class="text-sm text-lotusCream/70">Gentle to dynamic postures that build mobility, core stability, and effortless spinal alignment.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 reveal">
+            <h3 class="font-serif text-xl font-semibold text-sageLight mb-1.5">Meditation &amp; Mindfulness</h3>
+            <p class="text-sm text-lotusCream/70">Guided stillness practices that quiet mental chatter, ease anxiety, and nurture inner peace.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 reveal">
+            <h3 class="font-serif text-xl font-semibold text-sandalwoodLight mb-1.5">Pranayama (Breathwork)</h3>
+            <p class="text-sm text-lotusCream/70">Rhythmic yogic breathing techniques to balance the nervous system and elevate vital prana energy.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 reveal">
+            <h3 class="font-serif text-xl font-semibold text-sageLight mb-1.5">Jal Neti &amp; Shat Karmas</h3>
+            <p class="text-sm text-lotusCream/70">Traditional yogic cleansing techniques offered on request for respiratory clarity and detoxification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regular Kharar & Tricity Venues -->
+    <section id="venues" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 text-center reveal">
+        <span class="text-xs uppercase tracking-[0.24em] text-sandalwood font-medium">Offline Society Locations</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lotusCream mt-2 mb-3">Regular Kharar &amp; Tricity Venues</h2>
+        <p class="text-sm sm:text-base text-lotusCream/70 max-w-2xl mx-auto mb-8">
+          Join an existing neighborhood batch or invite Yoga Anurag Classes to your residential community.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <span class="inline-flex items-center gap-2 rounded-full border border-sandalwood/35 bg-obsidian/70 px-5 py-2.5 text-sm text-lotusCream hover:border-sandalwood transition">
+            <span class="w-2 h-2 rounded-full bg-sandalwood"></span>Jamuna Apartments
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sandalwood/35 bg-obsidian/70 px-5 py-2.5 text-sm text-lotusCream hover:border-sandalwood transition">
+            <span class="w-2 h-2 rounded-full bg-sageLight"></span>TDI Wellington Heights
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sandalwood/35 bg-obsidian/70 px-5 py-2.5 text-sm text-lotusCream hover:border-sandalwood transition">
+            <span class="w-2 h-2 rounded-full bg-sandalwood"></span>Sunny Enclave
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sandalwood/35 bg-obsidian/70 px-5 py-2.5 text-sm text-lotusCream hover:border-sandalwood transition">
+            <span class="w-2 h-2 rounded-full bg-sageLight"></span>Shivalik City
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sandalwood/35 bg-obsidian/70 px-5 py-2.5 text-sm text-lotusCream hover:border-sandalwood transition">
+            <span class="w-2 h-2 rounded-full bg-sandalwood"></span>SBP Homes
+          </span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sandalwood/35 bg-obsidian/70 px-5 py-2.5 text-sm text-lotusCream hover:border-sandalwood transition">
+            <span class="w-2 h-2 rounded-full bg-sageLight"></span>Acme Heights
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Anurag Sharma -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 lg:p-14 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div class="w-28 h-28 rounded-full border-2 border-sandalwood/50 bg-gradient-to-br from-sandalwood/20 to-sage/20 flex items-center justify-center shadow-[0_0_40px_rgba(212,163,89,0.2)] mb-5">
+              <span class="font-serif text-4xl font-semibold text-sandalwoodLight">AS</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-lotusCream">Anurag Sharma</h2>
+            <p class="text-sm text-sandalwoodLight font-medium mt-1">Founder &amp; Lead Instructor • Govt. Certified</p>
+            <p class="text-xs text-lotusCream/65 mt-2">Practicing since 2001 • Teaching since July 2011</p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-lotusCream/80 leading-relaxed">
+            <p>
+              Anurag Sharma is a <strong class="text-lotusCream font-medium">Government Certified Yoga Instructor</strong> dedicated to making authentic, peaceful yoga accessible to everyone. With daily personal practice since 2001 and teaching experience since July 2011, his classes blend warmth, precision, and timeless yogic wisdom.
+            </p>
+            <p>
+              Trained with esteemed institutions including the <strong class="text-lotusCream font-medium">Art of Living</strong>, <strong class="text-lotusCream font-medium">Vipassana Center</strong>, <strong class="text-lotusCream font-medium">Patanjali Yogpeeth Trust</strong>, <strong class="text-lotusCream font-medium">Govt. College of Yoga Chandigarh</strong>, and the <strong class="text-lotusCream font-medium">Chandigarh Administration</strong>.
+            </p>
+            <p>
+              He serves as a <strong class="text-sandalwoodLight font-medium">Master Yoga Trainer for Chandigarh Administration</strong> preparing participants for the International Yoga Day event every year. His community service also includes conducting weekly sessions for a year at Chandigarh hospitals including the <strong class="text-lotusCream font-medium">PGI Drug &amp; Alcohol De-addiction Center</strong>, along with schools, colleges, and MNCs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Direct Contact Links -->
+  <footer id="contact" class="border-t border-sandalwood/15 bg-obsidian/90 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-6 space-y-3 text-center md:text-left">
+          <h3 class="font-serif text-3xl font-semibold text-lotusCream">Begin Your Practice Today</h3>
+          <p class="text-sm text-lotusCream/70 max-w-md mx-auto md:mx-0">
+            Call or message directly on WhatsApp to reserve your morning or evening batch slot, or to arrange a home/corporate session.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a href="https://wa.me/916283266268?text=Namaste%20Anurag%20ji%2C%20I%20would%20like%20to%20enquire%20about%20Yoga%20Anurag%20Classes."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-full bg-sandalwood/20 hover:bg-sandalwood/30 border border-sandalwood/50 px-5 py-2.5 text-sm font-medium text-sandalwoodLight transition">
+              Call / WhatsApp: +91 62832 66268
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-wrap items-center justify-center md:justify-end gap-4 text-sm">
+          <a href="https://yogaanurag.blogspot.com"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-card rounded-full px-5 py-2.5 text-lotusCream/90 hover:text-sandalwoodLight transition">
+            Official Blog
+          </a>
+          <a href="https://www.youtube.com/@yogaanurag"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-card rounded-full px-5 py-2.5 text-lotusCream/90 hover:text-sandalwoodLight transition">
+            YouTube Channel
+          </a>
+          <a href="https://wa.me/916283266268"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-card rounded-full px-5 py-2.5 text-sageLight hover:text-lotusCream transition">
+            Enquiry CTA
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-lotusCream/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lotusCream/55">
+        <span>© 2026 Yoga Anurag Classes • Kharar, Mohali &amp; Chandigarh</span>
+        <span>Built with mindfulness &amp; calm</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Sacred Lotus Mandala & Guided Pranayama Script -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('lotusCanvas');
+      const ctx = canvas.getContext('2d');
+      const phaseTextEl = document.getElementById('phaseText');
+      const phaseCueEl = document.getElementById('phaseCue');
+      const phaseCountdownEl = document.getElementById('phaseCountdown');
+      const buttons = document.querySelectorAll('.rhythm-btn');
+
+      // Breathing cycle definitions (durations in seconds)
+      const MODES = {
+        relax: [
+          { name: 'Inhale', cue: 'Inhale deeply...', duration: 4, scaleFrom: 0.72, scaleTo: 1.08 },
+          { name: 'Hold', cue: 'Hold gently...', duration: 4, scaleFrom: 1.08, scaleTo: 1.08 },
+          { name: 'Exhale', cue: 'Exhale slowly...', duration: 6, scaleFrom: 1.08, scaleTo: 0.72 },
+          { name: 'Rest', cue: 'Rest peacefully...', duration: 2, scaleFrom: 0.72, scaleTo: 0.72 }
+        ],
+        box: [
+          { name: 'Inhale', cue: 'Inhale steadily...', duration: 4, scaleFrom: 0.74, scaleTo: 1.08 },
+          { name: 'Hold', cue: 'Hold softly...', duration: 4, scaleFrom: 1.08, scaleTo: 1.08 },
+          { name: 'Exhale', cue: 'Exhale completely...', duration: 4, scaleFrom: 1.08, scaleTo: 0.74 },
+          { name: 'Hold', cue: 'Pause in stillness...', duration: 4, scaleFrom: 0.74, scaleTo: 0.74 }
+        ]
+      };
+
+      let currentMode = 'relax';
+      let isPaused = false;
+      let cycleTime = 0;
+      let lastTimestamp = null;
+      let width = 0;
+      let height = 0;
+
+      // Floating golden prana particles
+      const particles = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        size: 1 + Math.random() * 2.2,
+        speed: 0.015 + Math.random() * 0.025,
+        alpha: 0.2 + Math.random() * 0.55,
+        drift: Math.random() * Math.PI * 2
+      }));
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Smooth cosine easing for natural breathing motion
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function getBreathState(elapsed) {
+        const phases = MODES[currentMode];
+        const total = phases.reduce((sum, p) => sum + p.duration, 0);
+        let t = elapsed % total;
+        for (let i = 0; i < phases.length; i++) {
+          const p = phases[i];
+          if (t < p.duration) {
+            const progress = t / p.duration;
+            const eased = easeInOutSine(progress);
+            const scale = p.scaleFrom + (p.scaleTo - p.scaleFrom) * eased;
+            return {
+              phase: p,
+              remaining: p.duration - t,
+              scale
+            };
+          }
+          t -= p.duration;
+        }
+        return { phase: phases[0], remaining: phases[0].duration, scale: phases[0].scaleFrom };
+      }
+
+      // Draw a single lotus petal
+      function drawPetal(radius, angle, widthFactor, fill, stroke) {
+        ctx.save();
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(radius * widthFactor, -radius * 0.52, 0, -radius);
+        ctx.quadraticCurveTo(-radius * widthFactor, -radius * 0.52, 0, 0);
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw serene meditating yogi silhouette procedurally
+      function drawMeditatingYogi(scale) {
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        // Soft glowing aura behind yogi
+        const aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 56);
+        aura.addColorStop(0, 'rgba(245, 240, 230, 0.35)');
+        aura.addColorStop(0.5, 'rgba(212, 163, 89, 0.16)');
+        aura.addColorStop(1, 'rgba(212, 163, 89, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, -10, 56, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0A0D10';
+        ctx.strokeStyle = 'rgba(212, 163, 89, 0.78)';
+        ctx.lineWidth = 1.6;
+
+        // Head
+        ctx.beginPath();
+        ctx.arc(0, -28, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Torso & Lotus Pose Base
+        ctx.beginPath();
+        ctx.moveTo(0, -17);
+        ctx.quadraticCurveTo(15, -14, 18, 2);
+        ctx.quadraticCurveTo(30, 14, 34, 24);
+        ctx.quadraticCurveTo(22, 32, 0, 30);
+        ctx.quadraticCurveTo(-22, 32, -34, 24);
+        ctx.quadraticCurveTo(-30, 14, -18, 2);
+        ctx.quadraticCurveTo(-15, -14, 0, -17);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle Crown / Heart Chakra Dots
+        ctx.fillStyle = 'rgba(229, 190, 126, 0.9)';
+        ctx.beginPath();
+        ctx.arc(0, -6, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(140, 182, 161, 0.9)';
+        ctx.beginPath();
+        ctx.arc(0, 8, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function render(timestamp) {
+        if (lastTimestamp === null) lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+        lastTimestamp = timestamp;
+
+        if (!isPaused) {
+          cycleTime += dt;
+        }
+
+        const breath = getBreathState(cycleTime);
+        const cx = width / 2;
+        const cy = height / 2;
+        const baseRadius = Math.min(width, height) * 0.34;
+        const rotation = cycleTime * 0.08;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Update UI labels
+        if (isPaused) {
+          phaseTextEl.textContent = 'Paused';
+          phaseCueEl.textContent = 'Stillness';
+          phaseCountdownEl.textContent = '--';
+        } else {
+          phaseTextEl.textContent = breath.phase.cue;
+          phaseCueEl.textContent = breath.phase.name;
+          phaseCountdownEl.textContent = breath.remaining.toFixed(1) + 's';
+        }
+
+        // Background floating golden prana particles
+        particles.forEach((p) => {
+          if (!isPaused) {
+            p.y -= p.speed * dt;
+            if (p.y < -0.05) {
+              p.y = 1.05;
+              p.x = Math.random();
+            }
+          }
+          const px = p.x * width + Math.sin(cycleTime + p.drift) * 6;
+          const py = p.y * height;
+          ctx.beginPath();
+          ctx.arc(px, py, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(229, 190, 126, ${p.alpha})`;
+          ctx.fill();
+        });
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Outer ambient chakra glow
+        const outerGlow = ctx.createRadialGradient(0, 0, baseRadius * 0.2, 0, 0, baseRadius * 1.45 * breath.scale);
+        outerGlow.addColorStop(0, 'rgba(212, 163, 89, 0.22)');
+        outerGlow.addColorStop(0.55, 'rgba(109, 155, 132, 0.10)');
+        outerGlow.addColorStop(1, 'rgba(10, 13, 16, 0)');
+        ctx.fillStyle = outerGlow;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseRadius * 1.45 * breath.scale, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Concentric breathing rings
+        [1.18, 0.96, 0.72].forEach((factor, idx) => {
+          ctx.beginPath();
+          ctx.arc(0, 0, baseRadius * factor * breath.scale, 0, Math.PI * 2);
+          ctx.strokeStyle = idx === 1
+            ? 'rgba(140, 182, 161, 0.35)'
+            : 'rgba(212, 163, 89, 0.22)';
+          ctx.lineWidth = idx === 0 ? 1 : 1.3;
+          ctx.setLineDash(idx === 2 ? [4, 6] : []);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // Outer Lotus Petal Layer (12 petals)
+        ctx.save();
+        ctx.rotate(rotation);
+        for (let i = 0; i < 12; i++) {
+          const angle = (i * Math.PI * 2) / 12;
+          drawPetal(
+            baseRadius * 1.05 * breath.scale,
+            angle,
+            0.34,
+            'rgba(212, 163, 89, 0.10)',
+            'rgba(212, 163, 89, 0.48)'
+          );
+        }
+        ctx.restore();
+
+        // Inner Lotus Petal Layer (8 petals)
+        ctx.save();
+        ctx.rotate(-rotation * 1.25);
+        for (let i = 0; i < 8; i++) {
+          const angle = (i * Math.PI * 2) / 8;
+          drawPetal(
+            baseRadius * 0.76 * breath.scale,
+            angle,
+            0.40,
+            'rgba(109, 155, 132, 0.16)',
+            'rgba(140, 182, 161, 0.58)'
+          );
+        }
+        ctx.restore();
+
+        // Meditating Yogi Silhouette in Center
+        drawMeditatingYogi(Math.max(0.85, Math.min(1.08, breath.scale * 0.96)));
+
+        ctx.restore();
+        requestAnimationFrame(render);
+      }
+
+      // Rhythm toggle button listeners
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-mode');
+          buttons.forEach((b) => {
+            b.className = 'rhythm-btn px-4 py-2 rounded-full text-xs font-medium transition border border-lotusCream/20 bg-white/5 text-lotusCream/75 hover:border-sandalwood/50';
+          });
+          btn.className = 'rhythm-btn px-4 py-2 rounded-full text-xs font-medium transition border border-sandalwood bg-sandalwood/20 text-sandalwoodLight';
+
+          if (mode === 'pause') {
+            isPaused = true;
+          } else {
+            isPaused = false;
+            currentMode = mode;
+            cycleTime = 0;
+          }
+        });
+      });
+
+      requestAnimationFrame(render);
+
+      // Subtle scroll-reveal observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
+```
