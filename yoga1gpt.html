@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<!--
+Prompt: Create a beautiful, premium, single-page website for Yoga Anurag,
+with yoga and meditation content and an original code-generated animation.
+Indian date/time: 26 December 2026, 11:48 AM IST.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b22">
+<meta name="description" content="Yoga Anurag - Transform your body, calm your mind and discover inner peace. Online and offline Yoga, Meditation and Pranayama classes.">
+<title>Yoga Anurag | Find Your Inner Balance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#102b22;
+  --green2:#1d4937;
+  --gold:#d5b477;
+  --cream:#f7f5ed;
+  --muted:#b8c6b9;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:#26382e;
+  font-family:'DM Sans',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+section{padding:100px 0}
+.eyebrow{
+  color:#b18d50;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.section-title{
+  font-size:clamp(38px,5vw,58px);
+  line-height:1.05;
+  font-weight:500;
+  margin-bottom:20px;
+}
+.section-desc{
+  max-width:600px;
+  color:#758078;
+  line-height:1.9;
+  font-size:14px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 26px;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.btn-gold{background:var(--gold);color:#172c20}
+.btn-gold:hover{background:#edcd91;transform:translateY(-3px)}
+.btn-outline{border:1px solid #ffffff80;color:white}
+.btn-outline:hover{background:white;color:var(--green)}
+nav{
+  position:absolute;
+  z-index:10;
+  width:100%;
+  top:0;
+  border-bottom:1px solid #ffffff20;
+}
+.nav-inner{
+  height:84px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  color:white;
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  letter-spacing:1px;
+}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;color:#e2e9e2;font-size:12px}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{padding:12px 19px;font-size:11px}
+
+/* HERO */
+.hero{
+  min-height:760px;
+  background:
+  radial-gradient(ellipse at 75% 50%,#335b42 0%,transparent 45%),
+  linear-gradient(120deg,#0b211a,#183b2c 65%,#10271e);
+  color:white;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:140px 0 90px;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:650px;height:650px;
+  border:1px solid #ffffff12;
+  border-radius:50%;
+  right:-100px;top:80px;
+  box-shadow:0 0 0 60px #ffffff05,0 0 0 120px #ffffff03;
+}
+.hero-content{
+  position:relative;z-index:2;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:30px;
+}
+.hero h1{
+  font-size:clamp(55px,7vw,91px);
+  line-height:.98;
+  font-weight:500;
+  margin-bottom:28px;
+}
+.hero h1 em{color:var(--gold);font-weight:400}
+.hero-text{
+  color:#c3d0c4;
+  font-size:15px;
+  line-height:1.9;
+  max-width:480px;
+  margin-bottom:32px;
+}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{
+  margin-top:42px;
+  color:#c1cdbf;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.hero-note span{color:var(--gold)}
+
+/* ORIGINAL CODE-GENERATED MEDITATION ART */
+.art-stage{
+  height:480px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.mandala{
+  width:350px;height:350px;
+  border:1px solid #d5b47750;
+  border-radius:50%;
+  position:absolute;
+  animation:rotate 65s linear infinite;
+}
+.mandala:before,.mandala:after{
+  content:"";
+  position:absolute;
+  inset:20px;
+  border:1px solid #d5b47745;
+  border-radius:50%;
+}
+.mandala:after{
+  inset:48px;
+  transform:rotate(45deg);
+  border-style:dashed;
+}
+.sun{
+  width:210px;height:210px;
+  border-radius:50%;
+  position:absolute;
+  background:radial-gradient(circle,#d5b47725,#d5b47703 70%);
+  animation:pulse 5s ease-in-out infinite;
+}
+.meditator{
+  width:290px;
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 15px 20px #0005);
+}
+.lotus{
+  position:absolute;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  width:220px;height:80px;
+}
+.float{
+  position:absolute;
+  color:#e0c38c;
+  font-size:22px;
+  animation:float 5s ease-in-out infinite;
+}
+.f1{top:70px;left:10%;animation-delay:1s}
+.f2{top:90px;right:9%;animation-delay:2s}
+.f3{bottom:120px;right:8%;animation-delay:3s}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.16);opacity:.6}}
+@keyframes float{50%{transform:translateY(-18px)}}
+
+/* EXPERIENCE STRIP */
+.strip{
+  background:#e9e6da;
+  padding:27px 0;
+}
+.strip-inner{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  gap:25px;
+  flex-wrap:wrap;
+  text-align:center;
+}
+.strip strong{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  color:var(--green);
+}
+.strip small{
+  display:block;
+  color:#798078;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* CLASSES */
+.classes{text-align:center}
+.classes .section-desc{margin:0 auto}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  margin-top:55px;
+  text-align:left;
+}
+.card{
+  background:white;
+  border-radius:8px;
+  padding:35px 30px;
+  min-height:270px;
+  transition:.35s;
+  border:1px solid #e9e6da;
+}
+.card:hover{
+  transform:translateY(-9px);
+  box-shadow:0 18px 45px #102b2214;
+}
+.card-icon{font-size:35px;margin-bottom:24px}
+.card h3{font-size:29px;color:var(--green);margin-bottom:13px}
+.card p{font-size:13px;line-height:1.9;color:#798078}
+.card a{
+  display:inline-block;
+  margin-top:22px;
+  color:#a58042;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+/* BREATHING SECTION */
+.breath{
+  background:#e9e6da;
+  text-align:center;
+}
+.breath-area{
+  margin:45px auto 20px;
+  width:180px;height:180px;
+  display:grid;place-items:center;
+  position:relative;
+}
+.breath-circle{
+  width:110px;height:110px;
+  border-radius:50%;
+  border:1px solid #a98b57;
+  background:#d4c19a40;
+  display:grid;place-items:center;
+  animation:breathe 8s ease-in-out infinite;
+}
+.breath-circle:before{
+  content:"";
+  position:absolute;
+  width:145px;height:145px;
+  border:1px solid #b59a6c55;
+  border-radius:50%;
+}
+.breath-circle span{font-size:12px;color:#536a56}
+@keyframes breathe{
+  0%,100%{transform:scale(.75)}
+  50%{transform:scale(1.3)}
+}
+.breath-hint{font-size:12px;color:#778074;letter-spacing:1px}
+
+/* ABOUT */
+.about{
+  background:var(--green);
+  color:white;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:70px;
+  align-items:center;
+}
+.about-visual{
+  min-height:440px;
+  background:linear-gradient(145deg,#294d3b,#0d241b);
+  border:1px solid #d5b47740;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+}
+.about-visual:before{
+  content:"ॐ";
+  font-family:serif;
+  font-size:180px;
+  color:#d5b47730;
+}
+.about-visual span{
+  position:absolute;bottom:35px;
+  color:#d5b477;
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+}
+.about .section-desc{color:#b9c7bc}
+.about .section-title{color:white}
+.about-list{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:22px;margin-top:35px;
+}
+.about-item{border-top:1px solid #ffffff30;padding-top:15px}
+.about-item strong{font-size:12px;color:var(--gold)}
+.about-item p{font-size:12px;color:#bac8bc;margin-top:7px;line-height:1.7}
+
+/* SESSION OPTIONS */
+.options{background:#fff}
+.option-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:40px;
+}
+.option{
+  padding:25px 18px;
+  background:var(--cream);
+  border-radius:5px;
+}
+.option span{font-size:28px}
+.option h3{font-size:23px;margin:12px 0;color:var(--green)}
+.option p{font-size:12px;line-height:1.7;color:#7b857d}
+
+/* PHILOSOPHY */
+.quote{
+  text-align:center;
+  background:#dfe6d9;
+  padding:90px 20px;
+}
+.quote blockquote{
+  max-width:800px;
+  margin:auto;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,4.5vw,51px);
+  color:var(--green);
+  line-height:1.25;
+}
+.quote p{margin-top:24px;color:#8a764e;font-size:11px;letter-spacing:3px}
+
+/* CONTACT */
+.contact{
+  background:linear-gradient(125deg,#102b22,#234b37);
+  color:white;text-align:center;
+}
+.contact .section-title{color:white}
+.contact .section-desc{color:#c1cec3;margin:auto}
+.contact-actions{
+  display:flex;justify-content:center;
+  gap:15px;flex-wrap:wrap;margin-top:35px
+}
+.contact-phone{
+  display:block;margin-top:28px;
+  font-size:24px;color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+}
+footer{
+  background:#0b1d16;color:#9aa99c;
+  padding:25px 0;font-size:11px;
+}
+.footer-inner{
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;align-items:center
+}
+.footer-links{display:flex;gap:20px}
+.footer-links a:hover{color:var(--gold)}
+.whatsapp{
+  position:fixed;right:22px;bottom:22px;
+  width:58px;height:58px;border-radius:50%;
+  background:#25d366;color:white;
+  display:grid;place-items:center;
+  font-size:27px;z-index:20;
+  box-shadow:0 5px 25px #0003;
+}
+.whatsapp:hover{transform:scale(1.1)}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .hero{min-height:auto;padding:140px 0 60px}
+  .hero-content,.about-grid{grid-template-columns:1fr}
+  .hero h1{font-size:65px}
+  .art-stage{height:370px}
+  .mandala{width:280px;height:280px}
+  .cards{grid-template-columns:1fr 1fr}
+  .option-grid{grid-template-columns:1fr 1fr}
+  .about-grid{gap:35px}
+}
+@media(max-width:520px){
+  section{padding:70px 0}
+  .logo{font-size:24px}
+  .nav-inner{height:70px}
+  .hero h1{font-size:56px}
+  .art-stage{height:330px}
+  .cards{grid-template-columns:1fr}
+  .about-list{grid-template-columns:1fr 1fr}
+  .strip strong{font-size:26px}
+  .footer-inner{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="container nav-inner">
+  <a class="logo" href="#home">Yoga <span>Anurag.</span></a>
+  <div class="nav-links">
+   <a href="#home">Home</a>
+   <a href="#classes">Classes</a>
+   <a href="#about">About</a>
+   <a href="#sessions">Sessions</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <a class="btn btn-gold nav-cta" href="https://wa.me/916283266268">JOIN A CLASS ↗</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="container hero-content">
+  <div>
+   <div class="eyebrow">A Journey Towards Yourself</div>
+   <h1>Find Your<br><em>Inner</em> Balance.</h1>
+   <p class="hero-text">
+    Strengthen your body. Calm your mind.
+    Discover the stillness within.
+    Experience the timeless wisdom of Yoga
+    and Meditation with Yoga Anurag.
+   </p>
+   <div class="hero-buttons">
+    <a href="https://wa.me/916283266268?text=Hello%20Yoga%20Anurag%2C%20I%20want%20to%20join%20your%20classes."
+       class="btn btn-gold">START YOUR JOURNEY ↗</a>
+    <a href="#classes" class="btn btn-outline">EXPLORE CLASSES</a>
+   </div>
+   <div class="hero-note">
+    <span>✦</span> ONLINE & OFFLINE CLASSES
+    &nbsp; · &nbsp; KHARAR & BEYOND
+   </div>
+  </div>
+
+  <div class="art-stage">
+   <div class="mandala"></div>
+   <div class="sun"></div>
+   <span class="float f1">✧</span>
+   <span class="float f2">✦</span>
+   <span class="float f3">ॐ</span>
+
+   <!-- Original meditation illustration made with SVG -->
+   <svg class="meditator" viewBox="0 0 320 350"
+        xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e5c991"/>
+      <stop offset="1" stop-color="#aa814e"/>
+     </linearGradient>
+     <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e3bd79"/>
+      <stop offset="1" stop-color="#977046"/>
+     </linearGradient>
+    </defs>
+    <!-- Halo -->
+    <circle cx="160" cy="115" r="77" fill="none"
+            stroke="#d5b477" stroke-opacity=".5"/>
+    <circle cx="160" cy="115" r="69" fill="#d5b477"
+            opacity=".08"/>
+    <!-- Head -->
+    <ellipse cx="160" cy="112" rx="31" ry="38"
+             fill="url(#body)"/>
+    <!-- Hair -->
+    <path d="M130 105 Q128 66 160 68 Q192 66 190 105
+             Q180 83 160 83 Q139 83 130 105Z"
+          fill="#253328"/>
+    <!-- Neck -->
+    <path d="M147 143 L147 164 L173 164 L173 143"
+          fill="#c69f6a"/>
+    <!-- Body / shoulders -->
+    <path d="M100 205 Q105 163 145 157
+             Q160 171 175 157 Q215 163 220 205
+             L238 252 L82 252Z"
+          fill="url(#robe)"/>
+    <!-- Arms -->
+    <path d="M108 188 Q72 214 99 253
+             L131 270 L143 253 L120 231 L137 209Z"
+          fill="url(#body)"/>
+    <path d="M212 188 Q248 214 221 253
+             L189 270 L177 253 L200 231 L183 209Z"
+          fill="url(#body)"/>
+    <!-- Crossed legs -->
+    <path d="M82 249 Q48 274 79 293
+             Q111 312 160 280 Q209 312 241 293
+             Q272 274 238 249 Q208 228 160 267
+             Q112 228 82 249Z"
+          fill="#a98450"/>
+    <path d="M160 267 Q117 300 82 304
+             Q49 307 48 322 Q54 335 91 329
+             Q129 322 160 299 Q191 322 229 329
+             Q266 335 272 322 Q271 307 238 304
+             Q203 300 160 267Z"
+          fill="url(#robe)"/>
+    <!-- Hands in meditation mudra -->
+    <path d="M132 248 Q145 235 160 252
+             Q175 235 188 248 Q178 272 160 267
+             Q142 272 132 248Z"
+          fill="#d9b47d"/>
+    <!-- Face -->
+    <path d="M145 119 Q151 122 157 119"
+          stroke="#63482c" fill="none" stroke-width="1.5"/>
+    <path d="M163 119 Q169 122 175 119"
+          stroke="#63482c" fill="none" stroke-width="1.5"/>
+    <path d="M151 137 Q160 143 169 137"
+          stroke="#805a39" fill="none" stroke-width="1.5"/>
+    <!-- Ground -->
+    <ellipse cx="160" cy="333" rx="116" ry="5"
+             fill="#d5b477" opacity=".25"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<div class="strip">
+ <div class="container strip-inner">
+  <div><strong>15+</strong><small>Years Teaching</small></div>
+  <div><strong>2001</strong><small>Yoga Journey Began</small></div>
+  <div><strong>40–45</strong><small>Minutes Per Session</small></div>
+  <div><strong>5</strong><small>Days A Week</small></div>
+ </div>
+</div>
+
+<section class="classes" id="classes">
+ <div class="container">
+  <div class="eyebrow">Explore Your Practice</div>
+  <h2 class="section-title">More Than Just Exercise.</h2>
+  <p class="section-desc">
+   Yoga is a journey of harmonising body, breath and mind.
+   Find the practice that supports your own journey.
+  </p>
+
+  <div class="cards">
+   <div class="card">
+    <div class="card-icon">🧘</div>
+    <h3>Yoga Asanas</h3>
+    <p>Traditional yoga postures to develop strength,
+       balance, mobility and awareness of your body.</p>
+    <a href="https://wa.me/916283266268">EXPLORE YOGA ↗</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">🌬️</div>
+    <h3>Pranayama</h3>
+    <p>Explore conscious breathing practices such as
+       Anulom Vilom, Bhramari and other techniques.</p>
+    <a href="https://wa.me/916283266268">EXPLORE BREATHWORK ↗</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">🪷</div>
+    <h3>Meditation</h3>
+    <p>Learn to observe thoughts, develop awareness
+       and discover the quiet space within yourself.</p>
+    <a href="https://wa.me/916283266268">DISCOVER MEDITATION ↗</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">☀️</div>
+    <h3>Surya Namaskar</h3>
+    <p>A flowing sequence that combines movement,
+       breath and mindful awareness.</p>
+    <a href="https://wa.me/916283266268">LEARN MORE ↗</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">💧</div>
+    <h3>Shatkarma</h3>
+    <p>Explore traditional yogic cleansing practices
+       including Jal Neti with appropriate guidance.</p>
+    <a href="https://wa.me/916283266268">KNOW MORE ↗</a>
+   </div>
+   <div class="card">
+    <div class="card-icon">🌿</div>
+    <h3>Holistic Wellness</h3>
+    <p>Build a sustainable routine with mindful
+       movement, breathing, relaxation and meditation.</p>
+    <a href="https://wa.me/916283266268">BEGIN TODAY ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="breath">
+ <div class="container">
+  <div class="eyebrow">Pause. Breathe. Be.</div>
+  <h2 class="section-title">Take a Moment for Yourself.</h2>
+  <p class="section-desc" style="margin:auto">
+   A gentle visual reminder to slow down.
+   Let your attention rest on the rhythm of breathing.
+  </p>
+  <div class="breath-area">
+   <div class="breath-circle"><span>Breathe</span></div>
+  </div>
+  <p class="breath-hint">INHALE · EXHALE · RELAX</p>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div class="about-visual">
+   <span>योगः चित्तवृत्तिनिरोधः ॥</span>
+  </div>
+  <div>
+   <div class="eyebrow">Meet Your Instructor</div>
+   <h2 class="section-title">A Journey of<br>Practice & Wisdom.</h2>
+   <p class="section-desc">
+    Anurag Sharma is a certified yoga instructor
+    and meditation practitioner who has been
+    practising since 2001 and teaching since 2011.
+    His approach combines traditional yogic wisdom
+    with practical guidance for modern lifestyles.
+   </p>
+   <div class="about-list">
+    <div class="about-item">
+     <strong>GOVERNMENT CERTIFIED</strong>
+     <p>Certified Yoga Instructor.</p>
+    </div>
+    <div class="about-item">
+     <strong>MASTER YOGA TRAINER</strong>
+     <p>Worked with Chandigarh Administration.</p>
+    </div>
+    <div class="about-item">
+     <strong>INSTITUTIONAL EXPERIENCE</strong>
+     <p>Schools, colleges and hospitals including PGI.</p>
+    </div>
+    <div class="about-item">
+     <strong>INTERNATIONAL YOGA DAY</strong>
+     <p>Prepared participants for major Chandigarh events.</p>
+    </div>
+   </div>
+   <br><br>
+   <a href="https://yogaanurag.blogspot.com/2020/08/trainer.html"
+      class="btn btn-gold">MY JOURNEY & EXPERIENCE ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="options" id="sessions">
+ <div class="container">
+  <div class="eyebrow">Practice Your Way</div>
+  <h2 class="section-title">Yoga That Fits Your Life.</h2>
+  <p class="section-desc">
+   Whether at home, in a community or online,
+   make time for your health and peace of mind.
+  </p>
+  <div class="option-grid">
+   <div class="option">
+    <span>📱</span>
+    <h3>Online Classes</h3>
+    <p>Join live sessions from anywhere in the world.</p>
+   </div>
+   <div class="option">
+    <span>👥</span>
+    <h3>Group Classes</h3>
+    <p>Practise together at residential societies and venues.</p>
+   </div>
+   <div class="option">
+    <span>🏡</span>
+    <h3>Home Sessions</h3>
+    <p>Personal guidance and individual attention at home.</p>
+   </div>
+   <div class="option">
+    <span>🏢</span>
+    <h3>Corporate Yoga</h3>
+    <p>Wellness sessions for employees and organisations.</p>
+   </div>
+  </div>
+  <div style="margin-top:35px">
+   <a class="btn btn-gold"
+      href="https://wa.me/916283266268?text=Please%20share%20details%20of%20your%20yoga%20classes.">
+      ASK ABOUT CLASSES & FEES ↗
+   </a>
+  </div>
+ </div>
+</section>
+
+<div class="quote">
+ <blockquote>
+  "Yoga is not about touching your toes.
+  It is about what you learn on the way down."
+ </blockquote>
+ <p>MOVE WITH AWARENESS · LIVE WITH PRESENCE</p>
+</div>
+
+<section class="contact" id="contact">
+ <div class="container">
+  <div class="eyebrow">Your Journey Begins Here</div>
+  <h2 class="section-title">Make Yourself a Priority.</h2>
+  <p class="section-desc">
+   Take the first step towards a healthier body,
+   a calmer mind and a more mindful life.
+   Connect with us to find the right class for you.
+  </p>
+  <div class="contact-actions">
+   <a class="btn btn-gold"
+      href="https://wa.me/916283266268?text=Hello%20Yoga%20Anurag%2C%20I%20am%20interested%20in%20joining%20your%20classes.">
+      WHATSAPP US ↗
+   </a>
+   <a class="btn btn-outline" href="tel:+916283266268">
+      CALL NOW
+   </a>
+  </div>
+  <a class="contact-phone" href="tel:+916283266268">
+   +91 62832 66268
+  </a>
+  <p style="margin-top:16px;font-size:12px;color:#c4d1c4">
+   Kharar · Mohali · Chandigarh · Online Worldwide
+  </p>
+ </div>
+</section>
+
+<footer>
+ <div class="container footer-inner">
+  <div>© 2026 Yoga Anurag · Spiritual Seeker 🪷</div>
+  <div class="footer-links">
+   <a href="https://yogaanurag.blogspot.com/">Blog</a>
+   <a href="https://www.youtube.com/@yogaanurag">YouTube</a>
+   <a href="https://wa.me/916283266268">WhatsApp</a>
+  </div>
+ </div>
+</footer>
+
+<a class="whatsapp" aria-label="Chat on WhatsApp"
+   href="https://wa.me/916283266268">☏</a>
+
+</body>
+</html>
