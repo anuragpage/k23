@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Anurag | Yoga & Meditation Classes in Kharar, Mohali</title>
+    <meta name="description" content="Refreshing Yoga & Meditation sessions since 2011. Online, Group, Personal & Corporate classes in Kharar, Mohali & nearby. Call +91 62832 66268">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #6b8f71;
+            --sage-dark: #4a6b50;
+            --cream: #f8f5f0;
+            --warm: #e8d5c4;
+            --deep: #2c3e2d;
+            --gold: #c9a86c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--deep);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f0e9 0%, #f5f0e8 50%, #f0e6d8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(107,143,113,0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .lotus-container {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .lotus {
+            width: 100%;
+            height: 100%;
+            animation: breathe 6s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .petal {
+            fill: var(--sage);
+            opacity: 0.85;
+            transform-origin: center;
+        }
+
+        .petal:nth-child(odd) {
+            fill: #8fad94;
+        }
+
+        .center-circle {
+            fill: var(--gold);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            color: var(--deep);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            color: var(--sage-dark);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            max-width: 520px;
+        }
+
+        .hero .since {
+            font-size: 0.95rem;
+            color: var(--sage);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--sage);
+            color: white;
+            box-shadow: 0 8px 25px rgba(107,143,113,0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--sage-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(107,143,113,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--sage-dark);
+            border: 2px solid var(--sage);
+        }
+
+        .btn-outline:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--deep);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--sage-dark);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: #444;
+        }
+
+        .sanskrit {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--sage-dark);
+            font-style: italic;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(107,143,113,0.08);
+            border-radius: 12px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: linear-gradient(180deg, #f0ebe3 0%, var(--cream) 100%);
+            padding: 5rem 1.5rem;
+        }
+
+        .services-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.6rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: all 0.35s ease;
+            border: 1px solid rgba(107,143,113,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(107,143,113,0.15);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.7rem;
+            color: var(--deep);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+            font-weight: 300;
+        }
+
+        /* ===== INSTRUCTOR ===== */
+        .instructor {
+            background: var(--deep);
+            color: white;
+            padding: 5rem 1.5rem;
+        }
+
+        .instructor-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .instructor h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .instructor p {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            padding: 0.45rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* ===== VENUES ===== */
+        .venues-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .venue-tag {
+            background: rgba(107,143,113,0.12);
+            color: var(--sage-dark);
+            padding: 0.5rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            text-align: center;
+            padding: 5rem 1.5rem 4rem;
+        }
+
+        .contact-box {
+            background: white;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            border: 1px solid rgba(107,143,113,0.15);
+        }
+
+        .phone {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--sage-dark);
+            margin: 1.2rem 0;
+            letter-spacing: 1px;
+        }
+
+        .phone a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            color: var(--sage);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            background: rgba(107,143,113,0.1);
+            transition: all 0.25s;
+        }
+
+        .socials a:hover {
+            background: var(--sage);
+            color: white;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--deep);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="lotus-container">
+            <svg class="lotus" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer petals -->
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(0 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(45 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(90 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(135 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(180 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(225 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(270 100 100)"/>
+                <ellipse class="petal" cx="100" cy="55" rx="22" ry="45" transform="rotate(315 100 100)"/>
+                <!-- Inner petals -->
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(22.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(67.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(112.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(157.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(202.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(247.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(292.5 100 100)" opacity="0.9"/>
+                <ellipse class="petal" cx="100" cy="70" rx="16" ry="32" transform="rotate(337.5 100 100)" opacity="0.9"/>
+                <!-- Center -->
+                <circle class="center-circle" cx="100" cy="100" r="18"/>
+                <circle cx="100" cy="100" r="8" fill="#f8f5f0"/>
+            </svg>
+        </div>
+
+        <p class="since">Since 2011</p>
+        <h1>Yoga Anurag</h1>
+        <p class="tagline">Refreshing Yoga & Meditation sessions for a calm body and peaceful mind</p>
+
+        <div class="cta-group">
+            <a href="https://wa.me/916283266268" class="btn btn-primary" target="_blank">
+                WhatsApp / Call Now
+            </a>
+            <a href="#classes" class="btn btn-outline">View Classes</a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title">Why Yoga Matters Today</h2>
+        <p class="section-sub">In today’s stressful life, yoga is more relevant than ever</p>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Yoga not only helps in having a healthy body but also brings calmness and balance to the mind. It is so relevant where people face aggression, stress and tension due to sedentary lifestyle, economic pressure, junk food and lack of time.</p>
+                <p>We have been conducting Yoga & Meditation sessions regularly since 2011 and continuously receiving top ratings in Google search.</p>
+                <p>Sessions include Yoga, Meditation, Pranayama, and when required — Jal Niti and other Shat Karmas.</p>
+            </div>
+            <div>
+                <div class="sanskrit">
+                    योग: चित्त वृत्ति निरोध:॥
+                    <br><small style="font-size:0.95rem; opacity:0.8;">Yoga is the settling of the mind into silence</small>
+                </div>
+                <p style="text-align:center; color:#555; font-size:0.95rem;">
+                    Use yoga to get rid of backache, improve focus & peace of mind, or as a ladder to the divine.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLASSES -->
+    <div class="services" id="classes">
+        <div class="services-inner">
+            <h2 class="section-title">Our Sessions</h2>
+            <p class="section-sub">Choose the format that suits your life. Morning & evening slots, 5 days a week, 40–45 minutes each.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Online Session</h3>
+                    <p>Join from anywhere in the world. All you need is your phone. Perfect for busy schedules and distant locations.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Group Sessions</h3>
+                    <p>Regular classes at various venues in Kharar & nearby. You can also form your own group in your society or area.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏠</div>
+                    <h3>Personal Home</h3>
+                    <p>Individual attention at the comfort of your residence. Tailored to your specific requirements and pace.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3>Corporate</h3>
+                    <p>Well-being sessions for employees. We have experience conducting sessions with many companies and MNCs.</p>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:3rem;">
+                <p style="margin-bottom:1rem; color:#555;">Also experienced in schools, colleges & drug de-addiction centers</p>
+                <div class="venues-list">
+                    <span class="venue-tag">Jammuna Apartments</span>
+                    <span class="venue-tag">TDI Wellington Heights</span>
+                    <span class="venue-tag">Sunny Enclave</span>
+                    <span class="venue-tag">Shivalik City</span>
+                    <span class="venue-tag">SBP Homes</span>
+                    <span class="venue-tag">Acme Heights</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSTRUCTOR -->
+    <div class="instructor">
+        <div class="instructor-inner">
+            <h2>Meet Your Instructor</h2>
+            <p><strong>Anurag Sharma</strong> is a government-certified yoga instructor. He has been practising yoga & meditation regularly since 2001 and teaching since 2011.</p>
+            <p>He has learned from Art of Living, Vipassana Centre, Patanjali, Chandigarh College of Yoga and Chandigarh Administration.</p>
+            <p>He has taught at government schools & private colleges in Kharar and Mohali, conducted weekly sessions for one year at hospitals including PGI Drug & Alcohol De-addiction Centre, and works every year as Master Yoga Trainer for Chandigarh Administration for International Yoga Day.</p>
+
+            <div class="credentials">
+                <span class="badge">Art of Living</span>
+                <span class="badge">Vipassana</span>
+                <span class="badge">Patanjali</span>
+                <span class="badge">Govt. Certified</span>
+                <span class="badge">Teaching since 2011</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Join Us</h2>
+        <p class="section-sub">Monthly fees are reasonable and depend on distance, time slot and group size.</p>
+
+        <div class="contact-box">
+            <p style="color:var(--sage-dark); font-weight:500;">WhatsApp or Call</p>
+            <div class="phone">
+                <a href="https://wa.me/916283266268">+91 62832 66268</a>
+            </div>
+            <p style="font-size:0.95rem; color:#666; margin-bottom:1.5rem;">
+                Available for Online • Group • Home • Corporate sessions
+            </p>
+
+            <a href="https://wa.me/916283266268" class="btn btn-primary" target="_blank" style="width:100%; justify-content:center;">
+                Message on WhatsApp
+            </a>
+
+            <div class="socials">
+                <a href="https://www.youtube.com/@yogaanurag" target="_blank">YouTube</a>
+                <a href="https://yogaanurag.blogspot.com" target="_blank">Blog</a>
+                <a href="https://linktr.ee/anuragtree" target="_blank">Linktree</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2011–2026 Yoga Anurag Classes • Kharar, Mohali, Punjab</p>
+        <p style="margin-top:0.5rem;">
+            <a href="https://yogaanurag.blogspot.com" target="_blank">yogaanurag.blogspot.com</a>
+        </p>
+    </footer>
+
+</body>
+</html>
