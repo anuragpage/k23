@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess Anurag Academy — From absolute beginners to aspiring grandmasters. +91 62832 66268</title>
+<meta name="description" content="Professional chess coaching for 10+ years. Online, offline & home sessions. From beginner to advanced.">
+<meta property="og:title" content="Chess Anurag Academy">
+<meta property="og:description" content="From absolute beginners to aspiring grandmasters. +91 62832 66268">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10463a;--panel:#0b352c;--text:#f4ecd8;--soft:#c3d3c4;--gold:#e8b44c;--ink:#0a2a23;--light:#eadfc0;--dark:#4f8069;--line:#ffffff22}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#071c17;--panel:#0d2b23;--soft:#a9bfae;--dark:#3d6a56}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Figtree,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.6rem,9vw,4.6rem)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:18px}
+h3{font-size:1.3rem}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.hero{display:grid;gap:32px;padding-top:36px;padding-bottom:44px;align-items:center}
+@media(min-width:840px){.hero{grid-template-columns:1fr 460px}}
+.hero p{margin:16px 0;color:var(--soft);max-width:34em}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:2px solid var(--gold);border-radius:8px;padding:11px 20px;font:800 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.alt{background:none;color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.game{width:100%;max-width:460px;margin:auto}
+#board{position:relative;aspect-ratio:1;container-type:inline-size;border:8px solid #6d4224;border-radius:6px;box-shadow:0 24px 50px #0007;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+#board button{border:0;background:var(--light)}
+#board button.d{background:var(--dark)}
+#board button.hi{box-shadow:inset 0 0 0 99px #e8b44c99}
+#board span{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font:10cqw/1 "Noto Sans Symbols 2","Segoe UI Symbol",serif;pointer-events:none;transition:left .5s,top .5s,opacity .5s}
+.w{color:#fffaf0;text-shadow:0 0 2px #000,0 2px 3px #000}
+.b{color:#15120f;text-shadow:0 0 2px #fff8}
+#say{min-height:4.8em;margin:12px 0;font-size:.95rem}
+#say b{color:var(--gold);display:block}
+.game .btn{padding:6px 13px;font-size:.9rem}
+.three{display:grid;gap:28px}
+@media(min-width:700px){.three{grid-template-columns:repeat(3,1fr)}}
+.three i{font:2.8rem/1.2 "Noto Sans Symbols 2",serif;color:var(--gold);display:block}
+.three p{color:var(--soft);margin:6px 0}
+.book{background:var(--panel);padding:28px 20px;border-radius:14px;display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:4px;font-weight:600}
+select{font:inherit;padding:10px;border-radius:8px;border:0;background:var(--light);color:var(--ink)}
+footer{text-align:center;padding:36px 20px;border-top:1px solid var(--line)}
+footer .row{justify-content:center;gap:18px;margin:12px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;background:var(--panel);padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:5}
+.bar a{flex:1;max-width:220px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="hero">
+  <div>
+    <h1>Chess Anurag Academy</h1>
+    <p>Whether you’re a complete beginner or an ambitious tournament player, personal coaching builds strategic thinking, tactical precision and confidence, on and off the board.</p>
+    <p><strong>Online, offline and home coaching</strong> in Kharar, Mohali and nearby.</p>
+    <div class="row"><a class="btn" href="#book">Book a session</a><a class="btn alt" href="tel:+916283266268">📞 +91 62832 66268</a></div>
+  </div>
+  <div class="game">
+    <div id="board" aria-label="Animated chessboard"></div>
+    <p id="say" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="play">Play</button>
+      <button class="btn alt" id="back">Back</button>
+      <button class="btn alt" id="next">Next</button>
+      <button class="btn alt" id="quiz">Find the checkmate</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>A decade of excellence</h2>
+  <div class="three">
+    <div><i>♜</i><h3>10+ years</h3><p>Dedicated chess coaching experience.</p></div>
+    <div><i>♞</i><h3>All levels</h3><p>From beginner fundamentals to advanced strategies.</p></div>
+    <div><i>♛</i><h3>Champions</h3><p>Our students have won prizes at various competitions.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Learn your way</h2>
+  <div class="three">
+    <div><h3>Online sessions</h3><p>Learn from anywhere with interactive virtual coaching.</p></div>
+    <div><h3>Offline sessions</h3><p>In-person training at our academy with a structured curriculum.</p></div>
+    <div><h3>Home sessions</h3><p>Personal one-on-one coaching in the comfort of your home.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Did you know?</h2>
+  <div class="three">
+    <div><h3>Born in India</h3><p>Chess grew out of chaturanga, played in India around 1,500 years ago.</p></div>
+    <div><h3>400 positions</h3><p>That’s how many are possible after just one move by each side.</p></div>
+    <div><h3>India’s first grandmaster</h3><p>Viswanathan Anand earned the title in 1988.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>★★★★★ Top Google ratings</h2>
+  <p>Trusted by students and parents alike.</p><br>
+  <a class="btn alt" href="https://share.google/GobNgLjou3XhgiWQk" target="_blank" rel="noopener">View Google reviews</a>
+</section>
+
+<section id="book">
+  <h2>Make your first move</h2>
+  <div class="book">
+    <label>I want to learn<select id="mode"><option>Online</option><option>Offline</option><option>At home</option></select></label>
+    <label>My level<select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced / tournament</option></select></label>
+    <a class="btn" id="send" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h3>Chess Anurag Academy</h3>
+  <div class="row">
+    <a href="https://youtube.com/@chessanurag">YouTube</a>
+    <a href="https://instagram.com/chessanuragacademy">Instagram</a>
+    <a href="https://facebook.com/chessanurag">Facebook</a>
+    <a href="https://x.com/chessanurag">X</a>
+  </div>
+  <p>© Chess Anurag Academy. All rights reserved.</p>
+</footer>
+<nav class="bar"><a class="btn" href="https://wa.me/916283266268">WhatsApp us</a><a class="btn alt" href="tel:+916283266268">Call now</a></nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const M="e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8".split(" ");
+const S="e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#".split(" ");
+const notes={19:"Morphy gives up a knight to open lines.",23:"He castles long, bringing a rook straight into the attack.",31:"The famous queen sacrifice!",33:"Checkmate, using just a rook and a bishop."};
+const glyph={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+const board=$("board"),files="abcdefgh",sq={},start={},pieces=[];
+for(let r=8;r>0;r--)for(let f=0;f<8;f++){
+  const s=files[f]+r,el=document.createElement("button");
+  el.className=(f+r)%2?"d":"";el.setAttribute("aria-label",s);el.onclick=()=>tap(s);
+  board.append(el);sq[s]=el;
+}
+[..."rnbqkbnr"].forEach((t,f)=>[[1,t,"w"],[2,"p","w"],[7,"p","b"],[8,t,"b"]].forEach(([r,type,c])=>{
+  const el=document.createElement("span");el.className=c;el.textContent=glyph[type]+"\uFE0E";
+  start[files[f]+r]=pieces.push(el)-1;board.append(el);
+}));
+let n=0,timer,at,sel,puzzle=false;
+function draw(msg){
+  at={...start};
+  const move=(a,b)=>{at[b]=at[a];delete at[a]};
+  for(let i=0;i<n;i++){const a=M[i].slice(0,2),b=M[i].slice(2);move(a,b);if(M[i]==="e1c1")move("a1","d1")}
+  pieces.forEach(p=>p.style.opacity=0);
+  for(const s in at){const p=pieces[at[s]];p.style.opacity=1;p.style.left=files.indexOf(s[0])*12.5+"%";p.style.top=(8-s[1])*12.5+"%"}
+  for(const s in sq)sq[s].classList.toggle("hi",n>0&&M[n-1].includes(s));
+  const title=n?Math.ceil(n/2)+(n%2?". ":"… ")+S[n-1]:"The Opera Game, Paris 1858";
+  $("say").innerHTML="<b>"+title+"</b>"+(msg||notes[n]||(n?"":"Watch Paul Morphy’s most famous attack, move by move."));
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent=n===M.length?"Replay":"Play"}
+function play(){
+  puzzle=false;if(n===M.length)n=0;draw();$("play").textContent="Pause";
+  timer=setInterval(()=>{n++;draw();if(n===M.length)stop()},1300);
+}
+function step(d){puzzle=false;n=Math.max(0,Math.min(M.length,n+d));stop();draw()}
+function tap(s){
+  if(!puzzle)return;
+  if(!sel){const p=pieces[at[s]];if(p&&p.className==="w"){sel=s;sq[s].classList.add("hi")}return}
+  const ok=sel==="d1"&&s==="d8";sel=null;
+  if(ok){n=33;puzzle=false;stop();draw("Brilliant! You found Morphy’s checkmate.")}
+  else draw("Not mate yet. Try again: tap a white piece, then its square.");
+}
+$("play").onclick=()=>timer?stop():play();
+$("back").onclick=()=>step(-1);
+$("next").onclick=()=>step(1);
+$("quiz").onclick=()=>{n=32;sel=null;stop();puzzle=true;draw("Your turn. White mates in one: tap a piece, then its square.")};
+function link(){$("send").href="https://wa.me/916283266268?text="+encodeURIComponent("Hello! I’m interested in chess coaching.\nMode: "+$("mode").value+"\nLevel: "+$("level").value)}
+$("mode").onchange=$("level").onchange=link;link();
+draw();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)play();
+</script>
+</body>
+</html>
