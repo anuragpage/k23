@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Anurag Academy | From Absolute Beginners to Aspiring Grandmasters</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --gold: #D4AF37;
+        --gold-light: #F4E4BC;
+        --gold-dark: #B8941F;
+        --black-primary: #0A0A0A;
+        --black-secondary: #1A1A1A;
+        --gray-dark: #2A2A2A;
+    }
+    
+    * {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--black-primary);
+        color: #fff;
+        overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4 {
+        font-family: 'Playfair Display', serif;
+    }
+    
+    .hero-bg {
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+            linear-gradient(180deg, #0A0A0A 0%, #1A1A1A 100%);
+        position: relative;
+    }
+    
+    .chess-pattern {
+        background-image: 
+            repeating-conic-gradient(from 0deg at 50% 50%, #0A0A0A 0deg 90deg, #1A1A1A 90deg 180deg);
+        background-size: 60px 60px;
+        opacity: 0.03;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+    
+    .gold-gradient {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .btn-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-gold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+    
+    .btn-gold:hover::before {
+        left: 100%;
+    }
+    
+    .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+    
+    .glass-card {
+        background: rgba(26, 26, 26, 0.6);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        transition: all 0.4s ease;
+    }
+    
+    .glass-card:hover {
+        border-color: rgba(212, 175, 55, 0.3);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+        width: 100%;
+    }
+    
+    /* Animated Chess Pieces */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes knight-move {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(20px, -40px) rotate(10deg); }
+        50% { transform: translate(-20px, -80px) rotate(-5deg); }
+        75% { transform: translate(30px, -120px) rotate(15deg); }
+        100% { transform: translate(0, -160px) rotate(0deg); opacity: 0; }
+    }
+    
+    .floating-piece {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .floating-piece:nth-child(2) { animation-delay: 1s; }
+    .floating-piece:nth-child(3) { animation-delay: 2s; }
+    .floating-piece:nth-child(4) { animation-delay: 3s; }
+    
+    /* Scroll animations */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .stat-number {
+        font-variant-numeric: tabular-nums;
+    }
+    
+    /* Chess board animation */
+    @keyframes boardGlow {
+        0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+        50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+    }
+    
+    .chess-board-glow {
+        animation: boardGlow 3s ease-in-out infinite;
+    }
+    
+    /* Parallax */
+    .parallax {
+        transition: transform 0.1s ease-out;
+    }
+    
+    /* Mobile menu */
+    .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    .mobile-menu.active {
+        transform: translateX(0);
+    }
+    
+    /* Chess piece SVG animations */
+    .piece-path {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: drawPiece 2s ease forwards;
+    }
+    
+    @keyframes drawPiece {
+        to { stroke-dashoffset: 0; }
+    }
+    
+    /* Quote animation */
+    @keyframes fadeInOut {
+        0%, 100% { opacity: 0; transform: translateY(20px); }
+        10%, 90% { opacity: 1; transform: translateY(0); }
+    }
+    
+    .quote-animate {
+        animation: fadeInOut 8s ease-in-out infinite;
+    }
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 10 L70 30 L70 60 L50 80 L30 60 L30 30 Z" fill="url(#goldGradient)"/>
+                        <circle cx="50" cy="25" r="8" fill="url(#goldGradient)"/>
+                        <defs>
+                            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#D4AF37"/>
+                                <stop offset="100%" style="stop-color:#B8941F"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div>
+                        <h1 class="text-xl font-bold gold-gradient">Chess Anurag Academy</h1>
+                        <p class="text-xs text-gray-400">Master Your Game</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium hover:text-[#D4AF37] transition">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium hover:text-[#D4AF37] transition">About</a>
+                    <a href="#services" class="nav-link text-sm font-medium hover:text-[#D4AF37] transition">Coaching</a>
+                    <a href="#contact" class="nav-link text-sm font-medium hover:text-[#D4AF37] transition">Contact</a>
+                    <a href="https://wa.me/916283266268" target="_blank" class="btn-gold px-6 py-2.5 rounded-full text-black font-semibold text-sm flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-lg"></i> Chat Now
+                    </a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-black/95 backdrop-blur-xl z-50 p-8 md:hidden">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="text-xl font-bold gold-gradient">Menu</h2>
+            <button id="closeMenuBtn" class="text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-6">
+            <a href="#home" class="text-lg hover:text-[#D4AF37] transition mobile-link">Home</a>
+            <a href="#about" class="text-lg hover:text-[#D4AF37] transition mobile-link">About</a>
+            <a href="#services" class="text-lg hover:text-[#D4AF37] transition mobile-link">Coaching</a>
+            <a href="#contact" class="text-lg hover:text-[#D4AF37] transition mobile-link">Contact</a>
+            <a href="https://wa.me/916283266268" target="_blank" class="btn-gold px-6 py-3 rounded-full text-black font-semibold text-center mt-4">
+                <i class="fab fa-whatsapp"></i> WhatsApp Us
+            </a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="chess-pattern"></div>
+        
+        <!-- Animated Background Chess Pieces -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <svg class="floating-piece absolute top-20 left-10 opacity-10" width="60" height="60" viewBox="0 0 100 100">
+                <path d="M50 15 L35 35 L35 75 L65 75 L65 35 Z M30 75 L70 75 L70 85 L30 85 Z" fill="#D4AF37"/>
+                <circle cx="50" cy="25" r="6" fill="#D4AF37"/>
+            </svg>
+            <svg class="floating-piece absolute top-1/3 right-20 opacity-10" width="50" height="50" viewBox="0 0 100 100">
+                <path d="M40 20 L60 20 L65 35 L60 70 L40 70 L35 35 Z M30 70 L70 70 L70 80 L30 80 Z" fill="#D4AF37"/>
+            </svg>
+            <svg class="floating-piece absolute bottom-1/4 left-1/4 opacity-10" width="70" height="70" viewBox="0 0 100 100">
+                <path d="M50 10 L45 25 L40 40 L40 70 L60 70 L60 40 L55 25 Z M35 70 L65 70 L65 80 L35 80 Z" fill="#D4AF37"/>
+                <path d="M42 45 L45 50 L48 45 L50 50 L52 45 L55 50 L58 45" stroke="#D4AF37" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <div class="inline-block mb-6 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30">
+                        <p class="text-sm text-[#D4AF37] font-medium">
+                            <i class="fas fa-crown mr-2"></i> A Decade of Chess Excellence
+                        </p>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                        From <span class="gold-gradient">Absolute Beginners</span> to Aspiring Grandmasters
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        Master the art of chess with expert guidance. Whether you're a complete beginner or an ambitious tournament player, our personalized coaching helps you develop strategic thinking, tactical precision, and the confidence to excel on and off the chessboard.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="btn-gold px-8 py-4 rounded-full text-black font-semibold text-center inline-flex items-center justify-center gap-2">
+                            Start Your Journey <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="tel:+916283266268" class="px-8 py-4 rounded-full border-2 border-[#D4AF37] text-[#D4AF37] font-semibold hover:bg-[#D4AF37]/10 transition text-center inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                    </div>
+                    
+                    <!-- Live Chess Quote -->
+                    <div class="mt-12 p-6 rounded-2xl bg-white/5 border border-white/10">
+                        <div id="chessQuote" class="quote-animate">
+                            <i class="fas fa-quote-left text-[#D4AF37] text-2xl mb-3"></i>
+                            <p class="text-gray-300 italic text-lg"></p>
+                            <p class="text-[#D4AF37] text-sm mt-2 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up relative" style="animation-delay: 0.2s;">
+                    <!-- Animated Chess Board -->
+                    <div class="relative chess-board-glow rounded-3xl overflow-hidden">
+                        <svg viewBox="0 0 400 400" class="w-full">
+                            <!-- Chess Board -->
+                            <defs>
+                                <pattern id="board" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                                    <rect x="0" y="0" width="50" height="50" fill="#1A1A1A"/>
+                                    <rect x="50" y="0" width="50" height="50" fill="#2A2A2A"/>
+                                    <rect x="0" y="50" width="50" height="50" fill="#2A2A2A"/>
+                                    <rect x="50" y="50" width="50" height="50" fill="#1A1A1A"/>
+                                </pattern>
+                            </defs>
+                            <rect x="0" y="0" width="400" height="400" fill="url(#board)"/>
+                            
+                            <!-- Animated King -->
+                            <g class="piece-path">
+                                <path d="M200 200 L185 220 L185 260 L215 260 L215 220 Z" fill="none" stroke="#D4AF37" stroke-width="3"/>
+                                <circle cx="200" cy="210" r="8" fill="none" stroke="#D4AF37" stroke-width="3"/>
+                                <path d="M195 200 L205 200 M200 195 L200 205" stroke="#D4AF37" stroke-width="3"/>
+                            </g>
+                            
+                            <!-- Floating dots -->
+                            <circle cx="100" cy="100" r="3" fill="#D4AF37" opacity="0.5">
+                                <animate attributeName="cy" values="100;80;100" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="300" cy="150" r="3" fill="#D4AF37" opacity="0.5">
+                                <animate attributeName="cy" values="150;130;150" dur="4s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="250" cy="300" r="3" fill="#D4AF37" opacity="0.5">
+                                <animate attributeName="cy" values="300;280;300" dur="3.5s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Decade of Excellence Section -->
+    <section id="about" class="py-24 bg-gradient-to-b from-[#1A1A1A] to-[#0A0A0A] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-[#D4AF37] text-sm font-semibold tracking-wider uppercase">Our Legacy</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">A Decade of Excellence</h2>
+                <p class="text-gray-400 max-w-3xl mx-auto text-lg">
+                    For over ten years, we have been nurturing chess talent across all skill levels. From foundation fundamentals to advanced tournament strategies.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="glass-card rounded-2xl p-8 text-center fade-up">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                        <i class="fas fa-trophy text-3xl text-[#D4AF37]"></i>
+                    </div>
+                    <div class="stat-number text-5xl font-bold gold-gradient mb-2" data-target="10">0</div>
+                    <p class="text-gray-400 font-medium">Years of Excellence</p>
+                    <p class="text-sm text-gray-500 mt-2">Dedicated chess coaching experience</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 text-center fade-up" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                        <i class="fas fa-users text-3xl text-[#D4AF37]"></i>
+                    </div>
+                    <div class="stat-number text-5xl font-bold gold-gradient mb-2" data-target="500">0</div>
+                    <p class="text-gray-400 font-medium">Students Trained</p>
+                    <p class="text-sm text-gray-500 mt-2">From beginner to advanced levels</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 text-center fade-up" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                        <i class="fas fa-medal text-3xl text-[#D4AF37]"></i>
+                    </div>
+                    <div class="stat-number text-5xl font-bold gold-gradient mb-2" data-target="100">0</div>
+                    <p class="text-gray-400 font-medium">Champions Created</p>
+                    <p class="text-sm text-gray-500 mt-2">Students won prizes at competitions</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 md:p-12 fade-up">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Professional Chess Coaching</h3>
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Our proven methodology combines classical chess principles with modern training techniques. We focus on comprehensive development: opening repertoire, middlegame strategy, endgame mastery, tactical vision, and psychological preparation.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1"></i>
+                                <p class="text-gray-300">Personalized training programs for all skill levels</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1"></i>
+                                <p class="text-gray-300">Tournament preparation & competitive play strategies</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-[#D4AF37] mt-1"></i>
+                                <p class="text-gray-300">Strategic thinking development for life skills</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <svg viewBox="0 0 300 300" class="w-full">
+                            <defs>
+                                <linearGradient id="pieceGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#B8941F;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Queen Piece -->
+                            <path d="M150 50 L130 90 L130 180 L170 180 L170 90 Z" fill="url(#pieceGold)" opacity="0.2"/>
+                            <circle cx="150" cy="70" r="15" fill="url(#pieceGold)" opacity="0.3">
+                                <animate attributeName="r" values="15;18;15" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <path d="M120 180 L180 180 L180 195 L120 195 Z" fill="url(#pieceGold)" opacity="0.2"/>
+                            <path d="M140 60 L145 75 L150 60 L155 75 L160 60" stroke="url(#pieceGold)" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Learn Your Way Section -->
+    <section id="services" class="py-24 bg-[#0A0A0A] relative">
+        <div class="absolute inset-0 opacity-5">
+            <div class="chess-pattern"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-[#D4AF37] text-sm font-semibold tracking-wider uppercase">Flexible Learning</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">Learn Your Way</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Choose the coaching format that fits your schedule and learning style. Available at Kharar, Mohali and nearby areas.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 fade-up group">
+                    <div class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-[#B8941F] flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-laptop text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Online Sessions</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Interactive virtual coaching with screen sharing, digital boards, and real-time analysis. Learn from anywhere at your convenience.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-video text-[#D4AF37]"></i> Live video lessons
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-share-alt text-[#D4AF37]"></i> Screen sharing & analysis
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-clock text-[#D4AF37]"></i> Flexible scheduling
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 fade-up group border-2 border-[#D4AF37]" style="animation-delay: 0.1s;">
+                    <div class="absolute top-4 right-4 bg-[#D4AF37] text-black text-xs font-bold px-3 py-1 rounded-full">
+                        POPULAR
+                    </div>
+                    <div class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-[#B8941F] flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chess-board text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Offline Sessions</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        In-person coaching at our academy. Experience hands-on learning with physical chess boards and direct mentorship.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-user-friends text-[#D4AF37]"></i> Face-to-face coaching
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-chess text-[#D4AF37]"></i> Physical board practice
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-chart-line text-[#D4AF37]"></i> Progress tracking
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 fade-up group" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-[#B8941F] flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-home text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Home Sessions</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Personal coaching at your home. Maximum comfort and convenience with one-on-one attention in your familiar environment.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-[#D4AF37]"></i> Kharar, Mohali & nearby
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-user-check text-[#D4AF37]"></i> Personalized attention
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-shield-alt text-[#D4AF37]"></i> Comfort of home
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Chess Facts -->
+            <div class="mt-16 grid md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6 fade-up">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-lightbulb text-3xl text-[#D4AF37]"></i>
+                        <div>
+                            <h4 class="font-bold mb-2">Did You Know?</h4>
+                            <p class="text-gray-400 text-sm">After each player makes just 3 moves, there are over 9 million possible positions on the chessboard.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 fade-up" style="animation-delay: 0.1s;">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-brain text-3xl text-[#D4AF37]"></i>
+                        <div>
+                            <h4 class="font-bold mb-2">Chess Benefits</h4>
+                            <p class="text-gray-400 text-sm">Chess improves memory, concentration, logical thinking, and problem-solving skills across all ages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gradient-to-b from-[#0A0A0A] to-[#1A1A1A] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-[#D4AF37] text-sm font-semibold tracking-wider uppercase">Get In Touch</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">Start Your Chess Journey Today</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Ready to master the royal game? Contact us for a consultation and discover your path to chess excellence.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <div class="glass-card rounded-3xl p-8 md:p-10">
+                        <h3 class="text-2xl font-bold mb-6">Reach Out Directly</h3>
+                        
+                        <div class="space-y-6">
+                            <a href="tel:+916283266268" class="flex items-center gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition group">
+                                <div class="w-14 h-14 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center group-hover:bg-[#D4AF37]/20 transition">
+                                    <i class="fas fa-phone text-2xl text-[#D4AF37]"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">Call Us</p>
+                                    <p class="text-lg font-semibold">+91 62832 66268</p>
+                                </div>
+                            </a>
+
+                            <a href="https://wa.me/916283266268" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition group">
+                                <div class="w-14 h-14 rounded-xl bg-[#25D366]/10 flex items-center justify-center group-hover:bg-[#25D366]/20 transition">
+                                    <i class="fab fa-whatsapp text-2xl text-[#25D366]"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">WhatsApp</p>
+                                    <p class="text-lg font-semibold">Message Us Instantly</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-white/5">
+                                <div class="w-14 h-14 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-2xl text-[#D4AF37]"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400">Service Areas</p>
+                                    <p class="text-lg font-semibold">Kharar, Mohali & Nearby</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-6 rounded-xl bg-gradient-to-r from-[#D4AF37]/10 to-transparent border border-[#D4AF37]/20">
+                            <p class="text-sm text-gray-300">
+                                <i class="fas fa-info-circle text-[#D4AF37] mr-2"></i>
+                                <strong>New Student?</strong> Book a free consultation to discuss your goals and choose the perfect coaching plan for you.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <!-- Animated Chess Piece Visual -->
+                        <svg viewBox="0 0 400 400" class="w-full">
+                            <defs>
+                                <radialGradient id="glowGradient">
+                                    <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:0.3" />
+                                    <stop offset="100%" style="stop-color:#D4AF37;stop-opacity:0" />
+                                </radialGradient>
+                            </defs>
+                            
+                            <circle cx="200" cy="200" r="180" fill="url(#glowGradient)">
+                                <animate attributeName="r" values="180;200;180" dur="4s" repeatCount="indefinite"/>
+                            </circle>
+                            
+                            <!-- Animated Knight -->
+                            <g transform="translate(200, 200)">
+                                <path d="M0 -60 L-15 -40 L-20 -20 L-15 0 L-15 40 L15 40 L15 0 L20 -20 L15 -40 Z" fill="none" stroke="#D4AF37" stroke-width="3">
+                                    <animate attributeName="stroke-width" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+                                </path>
+                                <circle cx="-8" cy="-45" r="6" fill="#D4AF37"/>
+                                <path d="M-15 0 L-25 5 L-20 10" stroke="#D4AF37" stroke-width="3" fill="none"/>
+                            </g>
+                            
+                            <!-- Orbiting pawns -->
+                            <circle cx="200" cy="80" r="8" fill="#D4AF37" opacity="0.6">
+                                <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="20s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="200" cy="320" r="8" fill="#D4AF37" opacity="0.6">
+                                <animateTransform attributeName="transform" type="rotate" from="180 200 200" to="540 200 200" dur="20s" repeatCount="indefinite"/>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 10 L70 30 L70 60 L50 80 L30 60 L30 30 Z" fill="url(#footerGold)"/>
+                            <circle cx="50" cy="25" r="8" fill="url(#footerGold)"/>
+                            <defs>
+                                <linearGradient id="footerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#D4AF37"/>
+                                    <stop offset="100%" style="stop-color:#B8941F"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <h3 class="text-lg font-bold gold-gradient">Chess Anurag Academy</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        From absolute beginners to aspiring grandmasters. Master chess with expert coaching.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#home" class="block text-gray-400 hover:text-[#D4AF37] transition">Home</a>
+                        <a href="#about" class="block text-gray-400 hover:text-[#D4AF37] transition">About Us</a>
+                        <a href="#services" class="block text-gray-400 hover:text-[#D4AF37] transition">Coaching Modes</a>
+                        <a href="#contact" class="block text-gray-400 hover:text-[#D4AF37] transition">Contact</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex gap-4">
+                        <a href="https://wa.me/916283266268" target="_blank" class="w-10 h-10 rounded-full bg-white/5 hover:bg-[#25D366]/20 flex items-center justify-center transition">
+                            <i class="fab fa-whatsapp text-[#25D366]"></i>
+                        </a>
+                        <a href="tel:+916283266268" class="w-10 h-10 rounded-full bg-white/5 hover:bg-[#D4AF37]/20 flex items-center justify-center transition">
+                            <i class="fas fa-phone text-[#D4AF37]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2024 Chess Anurag Academy. All rights reserved. | Crafted with <i class="fas fa-chess text-[#D4AF37]"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate counters
+                    if (entry.target.classList.contains('fade-up')) {
+                        const counters = entry.target.querySelectorAll('.stat-number');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const increment = target / 50;
+                            let current = 0;
+                            
+                            const updateCounter = () => {
+                                if (current < target) {
+                                    current += increment;
+                                    counter.textContent = Math.ceil(current) + '+';
+                                    setTimeout(updateCounter, 30);
+                                } else {
+                                    counter.textContent = target + '+';
+                                }
+                            };
+                            updateCounter();
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Rotating Chess Quotes
+        const quotes = [
+            { text: "Chess is the gymnasium of the mind.", author: "Blaise Pascal" },
+            { text: "Every chess master was once a beginner.", author: "Irving Chernev" },
+            { text: "Chess makes men wiser and clear-sighted.", author: "Vladimir Putin" },
+            { text: "The beauty of chess is it can be whatever you want it to be.", author: "Fabiano Caruana" },
+            { text: "Chess is life in miniature. Chess is struggle, chess is battles.", author: "Garry Kasparov" }
+        ];
+
+        let currentQuote = 0;
+        const quoteEl = document.getElementById('chessQuote');
+        
+        function showQuote() {
+            const quote = quotes[currentQuote];
+            quoteEl.querySelector('p:first-of-type').textContent = quote.text;
+            quoteEl.querySelector('p:last-of-type').textContent = `— ${quote.author}`;
+            currentQuote = (currentQuote + 1) % quotes.length;
+        }
+
+        showQuote();
+        setInterval(showQuote, 8000);
+
+        // Smooth scroll with offset for fixed nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const navHeight = 80;
+                        const targetPosition = target.offsetTop - navHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
