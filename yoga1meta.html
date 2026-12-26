@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga Anurag Classes | Anurag Sharma - Certified Yoga & Meditation Trainer</title>
+<meta name="description" content="Yoga Anurag Classes by Anurag Sharma, govt certified yoga master since 2011. Online, group & corporate yoga sessions in Kharar, Mohali. Join today.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #2D6A4F;
+        --primary-light: #52B788;
+        --accent: #95D5B2;
+        --earth: #DDB892;
+        --bg: #F8F9F3;
+        --dark: #1B4332;
+    }
+    
+    * {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: var(--bg);
+        color: var(--dark);
+        overflow-x: hidden;
+    }
+    
+    h1, h2, h3 {
+        font-family: 'Playfair Display', serif;
+    }
+    
+    .glass {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(45, 106, 79, 0.1);
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary-light);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+        width: 100%;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+    }
+    
+    .btn-secondary {
+        border: 2px solid var(--primary);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .card-hover {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-8px);
+    }
+    
+    /* Breathing Circle Animation - The WOW Element */
+    .breathing-circle {
+        position: relative;
+        width: 300px;
+        height: 300px;
+    }
+    
+    @media (max-width: 640px) {
+        .breathing-circle {
+            width: 220px;
+            height: 220px;
+        }
+    }
+    
+    .breathing-circle::before,
+    .breathing-circle::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        animation: breathe 8s ease-in-out infinite;
+    }
+    
+    .breathing-circle::before {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(149, 213, 178, 0.4) 0%, rgba(45, 106, 79, 0.1) 100%);
+        z-index: 1;
+    }
+    
+    .breathing-circle::after {
+        width: 85%;
+        height: 85%;
+        background: radial-gradient(circle, rgba(82, 183, 136, 0.6) 0%, rgba(45, 106, 79, 0.2) 100%);
+        animation-delay: 0.5s;
+        z-index: 2;
+    }
+    
+    @keyframes breathe {
+        0%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+        50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+    
+    .lotus-petal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-light), var(--accent));
+        border-radius: 50% 0;
+        transform-origin: 0 0;
+        opacity: 0.8;
+        z-index: 3;
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: rotate(var(--rotation)) translate(0, 0) scale(1); }
+        50% { transform: rotate(var(--rotation)) translate(10px, -10px) scale(1.05); }
+    }
+    
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+    }
+    
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .hero-bg {
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(149, 213, 178, 0.2) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(221, 184, 146, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 40% 20%, rgba(82, 183, 136, 0.1) 0%, transparent 50%),
+            var(--bg);
+    }
+    
+    .section-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 sm:h-20">
+            <div class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4C16 4 12 8 12 16C12 24 16 28 16 28C16 28 20 24 20 16C20 8 16 4 16 4Z" fill="#52B788" opacity="0.8"/>
+                    <path d="M8 10C8 10 10 12 16 12C22 12 24 10 24 10C24 10 22 18 16 18C10 18 8 10 8 10Z" fill="#2D6A4F" opacity="0.9"/>
+                </svg>
+                <span class="text-xl sm:text-2xl font-bold gradient-text">Yoga Anurag</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link text-sm font-medium">Home</a>
+                <a href="#about" class="nav-link text-sm font-medium">About</a>
+                <a href="#classes" class="nav-link text-sm font-medium">Classes</a>
+                <a href="#teach" class="nav-link text-sm font-medium">What We Teach</a>
+                <a href="#why" class="nav-link text-sm font-medium">Why Yoga</a>
+                <a href="#contact" class="btn-primary text-white px-5 py-2 rounded-full text-sm font-medium">Join Now</a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="md:hidden p-2">
+                <i class="fas fa-bars text-xl text-gray-700"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/20">
+        <div class="px-4 py-4 space-y-3">
+            <a href="#home" class="block py-2 text-sm font-medium">Home</a>
+            <a href="#about" class="block py-2 text-sm font-medium">About</a>
+            <a href="#classes" class="block py-2 text-sm font-medium">Classes</a>
+            <a href="#teach" class="block py-2 text-sm font-medium">What We Teach</a>
+            <a href="#why" class="block py-2 text-sm font-medium">Why Yoga</a>
+            <a href="#contact" class="block btn-primary text-white px-5 py-2 rounded-full text-sm font-medium text-center mt-3">Join Now</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-bg min-h-screen flex items-center pt-20 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div class="text-center lg:text-left reveal">
+                <div class="inline-block mb-4 px-4 py-2 rounded-full glass text-sm font-medium text-gray-700">
+                    <i class="fas fa-certificate text-green-600 mr-2"></i>Govt Certified Since 2011
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6">
+                    Yoga Anurag - <br>
+                    <span class="gradient-text">Find Balance,<br>Breathe Deep,<br>Live Well</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                    Transforming lives through yoga for physical vitality, mental clarity, and spiritual well-being. Join thousands who found peace with Anurag Sharma.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="https://wa.me/916283266268" target="_blank" class="btn-primary text-white px-8 py-4 rounded-full font-semibold text-base sm:text-lg inline-flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i>Join Online Session
+                    </a>
+                    <a href="#about" class="btn-secondary px-8 py-4 rounded-full font-semibold text-base sm:text-lg text-gray-800">
+                        Learn More
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex flex-wrap gap-6 sm:gap-8 justify-center lg:justify-start">
+                    <div>
+                        <div class="text-3xl font-bold gradient-text">25+</div>
+                        <div class="text-sm text-gray-600">Years Practice</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold gradient-text">14+</div>
+                        <div class="text-sm text-gray-600">Years Teaching</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold gradient-text">1000+</div>
+                        <div class="text-sm text-gray-600">Students Trained</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Animated Breathing Circle - WOW Element -->
+            <div class="flex justify-center items-center reveal">
+                <div class="breathing-circle">
+                    <div class="lotus-petal" style="--rotation: 0deg;"></div>
+                    <div class="lotus-petal" style="--rotation: 45deg; animation-delay: 0.5s;"></div>
+                    <div class="lotus-petal" style="--rotation: 90deg; animation-delay: 1s;"></div>
+                    <div class="lotus-petal" style="--rotation: 135deg; animation-delay: 1.5s;"></div>
+                    <div class="lotus-petal" style="--rotation: 180deg; animation-delay: 2s;"></div>
+                    <div class="lotus-petal" style="--rotation: 225deg; animation-delay: 2.5s;"></div>
+                    <div class="lotus-petal" style="--rotation: 270deg; animation-delay: 3s;"></div>
+                    <div class="lotus-petal" style="--rotation: 315deg; animation-delay: 3.5s;"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">
+                        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto" viewBox="0 0 100 100" fill="none">
+                            <path d="M50 20C50 20 40 30 40 50C40 70 50 80 50 80C50 80 60 70 60 50C60 30 50 20 50 20Z" fill="white" opacity="0.9"/>
+                            <circle cx="50" cy="50" r="8" fill="white"/>
+                        </svg>
+                        <p class="text-white font-semibold text-sm mt-2">Breathe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="text-sm font-semibold text-green-600 tracking-wider uppercase">About Master Trainer</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Meet <span class="gradient-text">Anurag Sharma</span></h2>
+            <div class="section-divider max-w-xs mx-auto"></div>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="glass rounded-3xl p-8 sm:p-10 reveal card-hover">
+                <div class="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-6 rounded-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                    <i class="fas fa-om text-6xl gradient-text"></i>
+                </div>
+                <blockquote class="text-center mb-6">
+                    <p class="text-xl sm:text-2xl font-serif italic text-gray-700 mb-2">
+                        "योग: चित्त वृत्ति निरोध:"
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        Yoga helps in settling your mind
+                    </p>
+                </blockquote>
+            </div>
+            
+            <div class="space-y-6 reveal">
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    <strong class="text-gray-900">Government Certified Yoga & Meditation Master Trainer</strong> with an inspiring journey that began in 2001. Teaching professionally since 2011, Anurag ji brings authentic wisdom from prestigious lineages.
+                </p>
+                
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-graduation-cap text-green-600"></i>Trained Under
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-green-50 text-green-800 rounded-full text-sm font-medium">Art of Living</span>
+                        <span class="px-4 py-2 bg-green-50 text-green-800 rounded-full text-sm font-medium">Vipassana Meditation</span>
+                        <span class="px-4 py-2 bg-green-50 text-green-800 rounded-full text-sm font-medium">Patanjali Yogpeeth</span>
+                        <span class="px-4 py-2 bg-green-50 text-green-800 rounded-full text-sm font-medium">Chandigarh College of Yoga</span>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-award text-green-600"></i>Experience & Recognition
+                    </h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span>Govt Schools & Private Colleges across Punjab</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span>PGI Drug & Alcohol De-addiction Center sessions</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span>Corporate Wellness Programs for MNCs</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                            <span><strong>Master Yoga Trainer</strong> for Chandigarh Administration - International Yoga Day</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Classes Offered -->
+<section id="classes" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white/50 to-green-50/30">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="text-sm font-semibold text-green-600 tracking-wider uppercase">Classes Offered</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Choose Your <span class="gradient-text">Practice Path</span></h2>
+            <div class="section-divider max-w-xs mx-auto"></div>
+            <p class="text-gray-600 mt-6 max-w-2xl mx-auto">Flexible, accessible yoga for every lifestyle. From online sessions to corporate programs.</p>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Online Sessions -->
+            <div class="glass rounded-3xl p-6 sm:p-8 card-hover reveal">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-5">
+                    <i class="fas fa-video text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Online Sessions</h3>
+                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                    Practice anytime, anywhere. All you need is your phone. Perfect during lockdowns & busy schedules.
+                </p>
+                <div class="pt-4 border-t border-green-100">
+                    <span class="text-xs font-semibold text-green-700 bg-green-50 px-3 py-1 rounded-full">Most Popular</span>
+                </div>
+            </div>
+            
+            <!-- Group Sessions -->
+            <div class="glass rounded-3xl p-6 sm:p-8 card-hover reveal" style="transition-delay: 0.1s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-5">
+                    <i class="fas fa-users text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Group Sessions</h3>
+                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                    Join community classes at multiple Kharar venues. Energy of group practice amplifies benefits.
+                </p>
+                <div class="pt-4 border-t border-blue-100">
+                    <details class="text-xs text-gray-600">
+                        <summary class="cursor-pointer font-semibold text-blue-700">View Locations</summary>
+                        <div class="mt-2 space-y-1 pl-2">
+                            <div>• Jamuna Apartments</div>
+                            <div>• TDI Wellington Heights</div>
+                            <div>• Sunny Enclave</div>
+                            <div>• Shivalik City</div>
+                            <div>• SBP Homes</div>
+                            <div>• Acme Heights</div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            
+            <!-- Personal Home Sessions -->
+            <div class="glass rounded-3xl p-6 sm:p-8 card-hover reveal" style="transition-delay: 0.2s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center mb-5">
+                    <i class="fas fa-home text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Personal Home</h3>
+                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                    Individual attention in your space. Customized practices for your specific goals & health needs.
+                </p>
+                <div class="pt-4 border-t border-amber-100">
+                    <span class="text-xs text-amber-700">1-on-1 Guidance</span>
+                </div>
+            </div>
+            
+            <!-- Corporate Sessions -->
+            <div class="glass rounded-3xl p-6 sm:p-8 card-hover reveal" style="transition-delay: 0.3s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-5">
+                    <i class="fas fa-building text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Corporate Wellness</h3>
+                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                    Boost employee wellness, reduce stress, increase productivity. Proven MNC experience.
+                </p>
+                <div class="pt-4 border-t border-purple-100">
+                    <span class="text-xs text-purple-700">Team Sessions Available</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 glass rounded-3xl p-6 sm:p-8 reveal">
+            <h3 class="text-lg font-semibold mb-4 text-center">Also Specializing In</h3>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 bg-white/60 rounded-full text-sm font-medium text-gray-700">
+                    <i class="fas fa-school text-green-600 mr-2"></i>School Programs
+                </span>
+                <span class="px-4 py-2 bg-white/60 rounded-full text-sm font-medium text-gray-700">
+                    <i class="fas fa-university text-green-600 mr-2"></i>College Workshops
+                </span>
+                <span class="px-4 py-2 bg-white/60 rounded-full text-sm font-medium text-gray-700">
+                    <i class="fas fa-heart text-green-600 mr-2"></i>De-addiction Center Sessions
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What We Teach -->
+<section id="teach" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="text-sm font-semibold text-green-600 tracking-wider uppercase">Curriculum</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">What We <span class="gradient-text">Teach</span></h2>
+            <div class="section-divider max-w-xs mx-auto"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div class="space-y-6 reveal">
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-brain text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Meditation</h3>
+                            <p class="text-gray-600 text-sm">Cultivate inner peace, mindfulness & emotional balance through guided practices.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-wind text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Pranayama</h3>
+                            <p class="text-gray-600 text-sm">Ancient breathing techniques to energize body, calm mind & enhance lung capacity.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-tint text-amber-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Jal Niti</h3>
+                            <p class="text-gray-600 text-sm">Traditional nasal cleansing technique for respiratory health & mental clarity.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-spa text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Shat Karmas</h3>
+                            <p class="text-gray-600 text-sm">Six yogic purification processes for detoxification & deeper practice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass rounded-3xl p-8 sm:p-10 reveal">
+                <h3 class="text-2xl font-bold mb-6 text-center">Session Details</h3>
+                <div class="space-y-5">
+                    <div class="flex items-center gap-4 p-4 bg-white/60 rounded-xl">
+                        <i class="fas fa-calendar-week text-green-600 text-2xl"></i>
+                        <div>
+                            <div class="font-semibold">5 Days / Week</div>
+                            <div class="text-sm text-gray-600">Monday to Friday</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-white/60 rounded-xl">
+                        <i class="fas fa-clock text-green-600 text-2xl"></i>
+                        <div>
+                            <div class="font-semibold">40-45 Minutes</div>
+                            <div class="text-sm text-gray-600">Morning & Evening Slots</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-white/60 rounded-xl">
+                        <i class="fas fa-rupee-sign text-green-600 text-2xl"></i>
+                        <div>
+                            <div class="font-semibold">Reasonable Monthly Fees</div>
+                            <div class="text-sm text-gray-600">Based on distance, time & group size</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/916283266268" target="_blank" class="btn-primary w-full text-white px-6 py-4 rounded-full font-semibold text-base inline-flex items-center justify-center gap-2 mt-6">
+                    <i class="fab fa-whatsapp text-xl"></i>Get Fee Details
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Yoga Today -->
+<section id="why" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-green-50/30 to-white/50">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="text-sm font-semibold text-green-600 tracking-wider uppercase">The Need Today</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Why Yoga <span class="gradient-text">Today?</span></h2>
+            <div class="section-divider max-w-xs mx-auto"></div>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="glass rounded-3xl p-8 sm:p-10 reveal">
+                <h3 class="text-xl font-bold mb-6 text-red-600">Modern Challenges</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-exclamation-triangle text-red-500 mt-1"></i>
+                        <span class="text-gray-700">Sedentary urban lifestyle due to changed working conditions</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-exclamation-triangle text-red-500 mt-1"></i>
+                        <span class="text-gray-700">Economic stress, peer pressure & junk food habits</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-exclamation-triangle text-red-500 mt-1"></i>
+                        <span class="text-gray-700">Lack of time making us lazy & disconnected</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-exclamation-triangle text-red-500 mt-1"></i>
+                        <span class="text-gray-700">Rising stress, aggression & tension in daily life</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass rounded-3xl p-8 sm:p-10 reveal">
+                <h3 class="text-xl font-bold mb-6 text-green-600">Yoga Benefits</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                        <span class="text-gray-700"><strong>Healthy Body</strong> - Strength, flexibility & disease prevention</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                        <span class="text-gray-700"><strong>Calmness & Balance</strong> - Emotional stability & inner peace</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                        <span class="text-gray-700"><strong>Enhanced Focus</strong> - Better concentration & mental clarity</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                        <span class="text-gray-700"><strong>Backache Relief</strong> - Natural healing for spine & posture</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-green-600 mt-1"></i>
+                        <span class="text-gray-700"><strong>Ladder to Divine</strong> - Spiritual growth & self-realization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="text-sm font-semibold text-green-600 tracking-wider uppercase">Get Started</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Begin Your <span class="gradient-text">Journey Today</span></h2>
+            <div class="section-divider max-w-xs mx-auto"></div>
+        </div>
+        
+        <div class="glass rounded-3xl p-8 sm:p-12 reveal">
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Contact Anurag Sharma</h3>
+                    <div class="space-y-5">
+                        <a href="https://wa.me/916283266268" target="_blank" class="flex items-center gap-4 p-4 bg-white/60 rounded-xl hover:bg-white/80 transition">
+                            <div class="w-12 h-12 rounded-xl bg-green-500 flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">WhatsApp / Call</div>
+                                <div class="text-sm text-gray-600">+91 62832 66268</div>
+                            </div>
+                        </a>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-white/60 rounded-xl">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Location</div>
+                                <div class="text-sm text-gray-600">Kharar, Mohali, Punjab</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Connect Online</h3>
+                    <div class="space-y-3">
+                        <a href="https://yogaanurag.blogspot.com" target="_blank" class="flex items-center gap-3 p-3 bg-white/60 rounded-xl hover:bg-white/80 transition">
+                            <i class="fab fa-blogger text-orange-500 text-xl"></i>
+                            <span class="font-medium">Read Blog</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 p-3 bg-white/60 rounded-xl hover:bg-white/80 transition">
+                            <i class="fab fa-youtube text-red-500 text-xl"></i>
+                            <span class="font-medium">YouTube Channel</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-3 p-3 bg-white/60 rounded-xl hover:bg-white/80 transition">
+                            <i class="fas fa-link text-green-600 text-xl"></i>
+                            <span class="font-medium">Linktree</span>
+                        </a>
+                    </div>
+                    
+                    <a href="https://wa.me/916283266268" target="_blank" class="btn-primary w-full text-white px-6 py-4 rounded-full font-semibold text-base inline-flex items-center justify-center gap-2 mt-6">
+                        <i class="fab fa-whatsapp text-xl"></i>Start Your First Session
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-8 px-4 sm:px-6 lg:px-8 border-t border-green-100">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4C16 4 12 8 12 16C12 24 16 28 16 28C16 28 20 24 20 16C20 8 16 4 16 4Z" fill="#52B788" opacity="0.8"/>
+                    <path d="M8 10C8 10 10 12 16 12C22 12 24 10 24 10C24 10 22 18 16 18C10 18 8 10 8 10Z" fill="#2D6A4F" opacity="0.9"/>
+                </svg>
+                <span class="font-semibold gradient-text">Yoga Anurag</span>
+            </div>
+            <p class="text-sm text-gray-600 text-center">
+                © 2026 Yoga Anurag Classes by Anurag Sharma. All Rights Reserved.
+            </p>
+            <div class="flex gap-4">
+                <a href="https://wa.me/916283266268" target="_blank" class="text-gray-600 hover:text-green-600 transition">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                </a>
+                <a href="#" class="text-gray-600 hover:text-green-600 transition">
+                    <i class="fab fa-youtube text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+    
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+        });
+    });
+    
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const revealOnScroll = () => {
+        revealElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            
+            if (elementTop < windowHeight - 100) {
+                element.classList.add('active');
+            }
+        });
+    };
+    
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#' && href.length > 1) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const navHeight = 80;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
