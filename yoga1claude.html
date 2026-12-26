@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yoga Anurag: yoga and meditation classes</title>
+<meta name="claude:search" content="A single-page website for Yoga Anurag yoga and meditation classes. Visitors can follow an animated breathing guide with a seated meditator and lotus petals, browse class types, read about the teacher and contact him on WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@300;400;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2fb;--ink:#211c46;--soft:#5b567d;--line:#d9d4ee;--accent:#a8325f;--sun:#f6b04a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15122e;--ink:#efecff;--soft:#b4aed8;--line:#332e5c;--accent:#ff8fb1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15122e;--ink:#efecff;--soft:#b4aed8;--line:#332e5c;--accent:#ff8fb1;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{background:var(--bg);color:var(--ink);font:300 1.08rem/1.65 Mukta,sans-serif}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);margin-bottom:1.2rem}
+h3{font-size:1.35rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:1.2rem;align-items:center;padding:.6rem 5vw;background:#1d1747;color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1d1747;z-index:10}
+nav a{color:#fff;text-decoration:none}nav b{font:1.25rem Marcellus,serif;margin-right:auto}
+@media(max-width:600px){nav .m{display:none}}
+.btn{display:inline-block;padding:.6rem 1.3rem;border-radius:99px;background:var(--sun);color:#221640!important;font-weight:600;text-decoration:none}
+.btn.o{background:none;border:1px solid #fff8;color:#fff!important}
+header{background:linear-gradient(#1d1747 0%,#4b2a6b 48%,#a34a72 80%,#ee9a5c 100%);color:#fff;padding:3rem 5vw 4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:2rem;align-items:center}
+h1{font-size:clamp(3rem,10vw,5.6rem);margin-bottom:1rem}
+header p{max-width:30em;margin-bottom:1.5rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:var(--j,flex-start)}
+.stage{text-align:center}
+svg{width:100%;max-width:470px;display:block;margin:auto;overflow:visible}
+#cue{font:1.7rem Marcellus,serif;min-height:2.6rem}
+.stage button{font:inherit;font-size:.95rem;background:#1d174788;color:#fff;border:1px solid #fff7;border-radius:99px;padding:.3rem .9rem;cursor:pointer}
+.stage button[aria-pressed="true"]{background:#fff;color:#221640}
+.stage small{display:block;margin-top:.7rem}
+section{padding:4rem 5vw;max-width:1100px;margin:auto}
+.list a.item{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.3rem 2rem;padding:1.4rem 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;transition:padding .25s}
+.list a.item:hover{padding-left:1rem}.list h3{color:var(--accent)}
+.facts{margin-top:1.5rem;padding:1.5rem;border-left:5px solid var(--sun);background:#8b7bd818}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.grid h3{border-bottom:3px solid var(--c);padding-bottom:.4rem;margin-bottom:.7rem}
+.sutra{background:#1d1747;color:#fff;text-align:center;padding:4rem 5vw}
+.sutra p:first-child{font:clamp(1.8rem,6vw,3.4rem) 'Tiro Devanagari Sanskrit',serif;color:var(--sun)}
+.links a{border:1px solid var(--line);border-radius:99px;padding:.45rem 1.1rem;text-decoration:none}
+footer{text-align:center;padding:4rem 5vw;background:linear-gradient(#ee9a5c,#f6c56a);color:#221640}
+footer .btn{background:#221640;color:#fff!important;margin:.4rem}
+</style>
+</head>
+<body>
+<nav><b>Yoga Anurag</b><a class="m" href="#classes">Classes</a><a class="m" href="#teacher">Teacher</a><a class="m" href="#explore">Explore</a><a class="btn" href="https://wa.me/916283266268" target="_blank" rel="noopener">WhatsApp</a></nav>
+
+<header>
+<div>
+<h1>Breathe. Stretch. Be still.</h1>
+<p>Yoga and meditation sessions in Kharar, nearby areas and online, taught by Anurag Sharma since 2011.</p>
+<div class="row"><a class="btn" href="https://wa.me/916283266268?text=Hello%2C%20I%20want%20to%20know%20about%20yoga%20classes" target="_blank" rel="noopener">Ask about a class</a><a class="btn o" href="tel:+916283266268">Call +91 62832 66268</a></div>
+</div>
+<div class="stage">
+<svg viewBox="0 0 400 400" role="img" aria-label="A seated meditator inside a lotus that opens and closes with the breath">
+<g id="lotus"></g>
+<path fill="#1d1747" stroke="#ffd9a0" stroke-width="1.5" d="M190 150h20v12C236 166 248 180 254 206L268 248Q274 260 292 264Q298 275 286 276L262 272Q249 268 242 246L232 218Q228 245 236 264C276 268 314 282 312 296C308 314 250 312 200 300C150 312 92 314 88 296C86 282 124 268 164 264Q172 245 168 218L158 246Q151 268 138 272L114 276Q102 275 108 264Q126 260 132 248L146 206C152 180 164 166 190 162Z"/>
+<circle cx="200" cy="128" r="25" fill="#1d1747" stroke="#ffd9a0" stroke-width="1.5"/>
+<g id="chakras"></g>
+</svg>
+<div id="cue" aria-live="polite">Breathe in</div>
+<div class="row" style="--j:center"><button data-p="calm" aria-pressed="true">Calm 4·6</button><button data-p="box" aria-pressed="false">Box 4·4·4·4</button><button data-p="rest" aria-pressed="false">Relax 4·7·8</button><button id="pause">Pause</button></div>
+<small>Breathe gently. Stop if you feel dizzy. Skip breath holds if pregnant or if you have heart or blood pressure trouble.</small>
+</div>
+</header>
+
+<section id="classes" class="list">
+<h2>Choose how you practise</h2>
+<a class="item" href="https://yogaanurag.blogspot.com/2020/08/online.html" target="_blank" rel="noopener"><h3>Online sessions</h3><p>Join from anywhere in the world. Your phone is enough to get started.</p></a>
+<a class="item" href="https://yogaanurag.blogspot.com/2020/08/group.html" target="_blank" rel="noopener"><h3>Group sessions</h3><p>Join a running batch in Kharar and nearby, or form one in your own society.</p></a>
+<a class="item" href="https://yogaanurag.blogspot.com/2020/08/home.html" target="_blank" rel="noopener"><h3>Personal home sessions</h3><p>Individual attention at your residence, shaped around your needs.</p></a>
+<a class="item" href="https://yogaanurag.blogspot.com/2020/08/corporate.html" target="_blank" rel="noopener"><h3>Corporate sessions</h3><p>Employee well-being sessions for companies. Also schools, colleges and de-addiction centres.</p></a>
+<div class="facts"><p><b>Morning and evening, 5 days a week, 40–45 minutes.</b> Monthly fees depend on distance, time slot and group size.</p><p>Venues have included Jammuna Apartments, TDI Wellington Heights, Sunny Enclave, Shivalik City, SBP Homes and Acme Heights. Message us for current locations.</p></div>
+</section>
+
+<section>
+<h2>What you will learn</h2>
+<div class="grid">
+<div style="--c:#e4678a"><h3>Asana</h3><p>Postures for strength and flexibility, and to ease a stiff, sedentary body.</p></div>
+<div style="--c:#f6b04a"><h3>Pranayama</h3><p>Breathing practices that steady your energy and attention.</p></div>
+<div style="--c:#7b6bd6"><h3>Meditation</h3><p>Quiet sitting to build focus and peace of mind.</p></div>
+<div style="--c:#1f9a86"><h3>Jal neti and shatkarma</h3><p>Traditional cleansing practices, taught separately when required.</p></div>
+</div>
+</section>
+
+<div class="sutra"><p lang="sa">योगश्चित्तवृत्तिनिरोधः</p><p>Yoga is the stilling of the movements of the mind.<br>Patanjali, Yoga Sutra 1.2</p></div>
+
+<section id="teacher">
+<h2>Your teacher, Anurag Sharma</h2>
+<p>A government certified yoga instructor, practising since 2001 and teaching since 2011. He has learned from Art of Living, a Vipassana centre, Patanjali, Chandigarh College of Yoga and the Chandigarh Administration.</p>
+<p style="margin-top:1rem">He has taught at schools, colleges, companies and Chandigarh hospitals, including the PGI drug and alcohol de-addiction centre. Each year he works as a Master Yoga Trainer for the Chandigarh Administration’s International Yoga Day.</p>
+<p style="margin-top:1rem"><a href="https://yogaanurag.blogspot.com/2020/08/trainer.html" target="_blank" rel="noopener">Read more about the trainer</a></p>
+</section>
+
+<section id="explore">
+<h2>Watch, read and explore</h2>
+<div class="row links">
+<a href="https://www.youtube.com/watch?v=TqJBvvcddQM" target="_blank" rel="noopener">Featured video</a>
+<a href="https://www.youtube.com/@yogaanurag" target="_blank" rel="noopener">YouTube</a>
+<a href="https://www.instagram.com/yogaanuragpage" target="_blank" rel="noopener">Instagram</a>
+<a href="https://yogaanurag.blogspot.com/2026/06/dosha-test.html" target="_blank" rel="noopener">Take the dosha test</a>
+<a href="https://yogaanurag.blogspot.com/2026/06/dosha.html" target="_blank" rel="noopener">About doshas</a>
+<a href="https://yogaanurag.blogspot.com/2020/08/testimonials.html" target="_blank" rel="noopener">Student reviews</a>
+<a href="https://yogaanurag.blogspot.com/2020/11/hindi.html" target="_blank" rel="noopener" lang="hi">हिंदी</a>
+<a href="https://yogaanurag.blogspot.com/2020/11/punjabi.html" target="_blank" rel="noopener" lang="pa">ਪੰਜਾਬੀ</a>
+<a href="https://yogaanurag.blogspot.com/2024/11/ai.html" target="_blank" rel="noopener">AI assistant</a>
+<a href="https://yogaanurag.blogspot.com/" target="_blank" rel="noopener">Blog</a>
+<a href="https://linktr.ee/anuragtree" target="_blank" rel="noopener">All links</a>
+</div>
+</section>
+
+<footer>
+<h2>Start your practice</h2>
+<p>Tell us your area, preferred time and the kind of session you want.</p>
+<a class="btn" href="https://wa.me/916283266268" target="_blank" rel="noopener">WhatsApp us</a><a class="btn" href="tel:+916283266268">Call us</a><a class="btn" href="https://yogaanurag.blogspot.com/2020/08/contact.html" target="_blank" rel="noopener">Contact page</a>
+</footer>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const add=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return p.appendChild(e)};
+const lotus=document.getElementById('lotus'),ch=document.getElementById('chakras');
+const rings=[[16,1,'#ff9fbd'],[12,.8,'#ffc46b'],[8,.6,'#fff0c9']].map(([n,s,c])=>{
+  const g=add(lotus,'g',{});
+  for(let i=0;i<n;i++)add(g,'path',{d:'M200 200C158 150 172 75 200 20C228 75 242 150 200 200Z',fill:c,'fill-opacity':.22,stroke:c,'stroke-opacity':.8,transform:`rotate(${i*360/n} 200 200)`});
+  return [g,s];
+});
+const dots=[[290,'#ff5a5f'],[266,'#ff9a3c'],[242,'#ffd84d'],[208,'#57d98a'],[164,'#4cc3ff'],[124,'#7c83ff'],[103,'#d38bff']].map(([y,c])=>add(ch,'circle',{cx:200,cy:y,r:7,fill:c}));
+const P={calm:[['Breathe in',4,0,1],['Breathe out',6,1,0]],box:[['Breathe in',4,0,1],['Hold',4,1,1],['Breathe out',4,1,0],['Hold',4,0,0]],rest:[['Breathe in',4,0,1],['Hold',7,1,1],['Breathe out',8,1,0]]};
+const cue=document.getElementById('cue'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pat=P.calm,i=0,t=0,turn=0,last=0,paused=false,shown='';
+function frame(now){
+  const dt=Math.min((now-last)/1000,.1)||0;last=now;
+  if(!paused){t+=dt;if(!still)turn+=dt*3;if(t>=pat[i][1]){t=0;i=(i+1)%pat.length}}
+  const [name,dur,a,b]=pat[i],e=(1-Math.cos(Math.PI*t/dur))/2,v=a+(b-a)*e;
+  rings.forEach(([g,s],k)=>{const z=s*(still?.9:.72+.33*v);g.setAttribute('transform',`translate(200 200) rotate(${k%2?-turn:turn}) scale(${z}) translate(-200 -200)`)});
+  dots.forEach((d,k)=>{const on=Math.max(0,Math.min(1,v*7-k));d.setAttribute('opacity',.25+.75*on);d.setAttribute('r',4+4*on)});
+  const text=paused?'Paused':name+' '+Math.ceil(dur-t);
+  if(text!==shown)cue.textContent=shown=text;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>{
+  pat=P[btn.dataset.p];i=t=0;
+  document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+});
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
+</script>
+</body>
+</html>
